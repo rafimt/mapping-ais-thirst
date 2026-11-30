@@ -1,0 +1,27 @@
+name,mw,basis,confidence,source,url
+CyrusOne London 1,9,it,operator,CyrusOne page: delivers 9 MW of IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon1
+CyrusOne LON2,14,it,operator,CyrusOne page: delivers 14 MW of IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon2
+CyrusOne LON3,9,it,operator,CyrusOne page: 9 MW IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon3
+CyrusOne LON4,18,it,operator,CyrusOne page: 18 MW IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon4
+CyrusOne LON5,18,it,operator,CyrusOne page: 18 MW IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon5
+Virtus London 3,7.2,it,operator,"Virtus Slough page: LONDON3 7.2MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus
+Virtus London 4,26.6,it,operator,"Virtus Slough page: LONDON4 26.6MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus
+Virtus London 9,24,it,operator,"Virtus Slough page: LONDON9 24MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus
+Virtus London 10,6.6,it,operator,"Virtus Slough page: LONDON10 6.6MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus
+Virtus London 11,13.3,it,operator,"Virtus Slough page: LONDON11 13.3MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus
+Virtus London 12,21,it,operator,"Virtus Slough page: LONDON12 21MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus
+Virtus London 19,33.5,it,operator,"Virtus Slough page: LONDON19 33.5MW. Campus total 145.5MW of IT load, but listed buildings sum to 132.2MW. No site with this name in the OSM layer yet, so it is not drawn",https://virtusdatacentres.com/locations/slough-campus
+Virtus London 5,24,it,operator,"Virtus Stockley Park page: LONDON5 24MW. Page campus total 112.5MW of IT load, but listed buildings sum to 72.5MW; LONDON8 and LONDON14 have no figure",https://virtusdatacentres.com/locations/stockley-park-campus
+Virtus London 6,16,it,operator,"Virtus Stockley Park page: LONDON6 16MW. Page campus total 112.5MW of IT load, but listed buildings sum to 72.5MW; LONDON8 and LONDON14 have no figure",https://virtusdatacentres.com/locations/stockley-park-campus
+Virtus London 7,32.5,it,operator,"Virtus Stockley Park page: LONDON7 32.5MW. Page campus total 112.5MW of IT load, but listed buildings sum to 72.5MW; LONDON8 and LONDON14 have no figure",https://virtusdatacentres.com/locations/stockley-park-campus
+NTT Slough 2,1.8,it,operator,NTT page: Slough 2 offers 1.8MW of critical IT load,https://www.nttdata.com/en-ae/services/global-data-centers/global-locations/emea/london-data-centers/slough-2-data-center
+NTT Slough 3,2.7,it,operator,NTT page: Slough 3 provides 2.7MW of critical IT load,https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/london-data-centers/slough-3-data-center
+Iron Mountain London LON-1,8.7,facility,operator (label not stated),"Iron Mountain page: LON-1 offers 17,000 square meters and 8.7 MW",https://www.ironmountain.com/en-gb/data-centers/locations/london-data-center
+Iron Mountain LON-2,27,facility,operator (label not stated),Iron Mountain page: LON-2 is a greenfield data center with 27 MW built for hyperscale requirements,https://www.ironmountain.com/en-gb/data-centers/locations/london-data-center
+Pulsant Maidenhead,1,it,operator (page is the SE-2 site),Pulsant page: Total IT power 1MW (Maidenhead SE-2). The map groups two OSM buildings under this name,https://www.pulsant.com/services/colocation/maidenhead-datacentre/
+Telehouse South,18,facility,operator (label not stated),Telehouse page: Total power capacity 18MW (2.7MW per floor),https://www.telehouse.net/data-centre-services/uk/london/
+Telehouse North Two,18.5,facility,third-party (Baxtel table),"Baxtel table row: Telehouse North Two, 259000, 18.5, column Power (MW)",https://baxtel.com/data-center/telehouse-london-docklands-north-east-west
+Telehouse West,8,facility,third-party (Baxtel table),"Baxtel table row: Telehouse West, 50000, 8, column Power (MW)",https://baxtel.com/data-center/telehouse-london-docklands-north-east-west
+Verizon UK5,2.4,facility,third-party (Inflect),Inflect page: the facility boasts a power capacity of 2.4 MW,https://inflect.com/building/8245c50c-e79f-488d-9f59-c8ee34be8342/verizon/datacenter/business-centre-uk5
+Serverfarm LON1 – London Data Center,11.4,it,operator,Serverfarm page spec block: Utility 18MVA; IT 11.4MW at N+1,https://www.serverfarmllc.com/london-data-center/
+Google Datacentre Waltham Cross,88,it,third-party estimate (Epoch AI),"Epoch AI page: supported by 88 MW of IT power; based on satellite imagery and a cooling equipment power model, not a Google figure",https://epoch.ai/data/ai-data-centers/directory/google-waltham-cross

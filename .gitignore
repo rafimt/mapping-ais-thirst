@@ -1,0 +1,12 @@
+node_modules/
+web/dist/
+__pycache__/
+*.log
+.env
+data/_tiles/
+data/*.zip
+data/*.bak
+*.bak
+*.pdf
+milestone_1/
+milestone_1.zip

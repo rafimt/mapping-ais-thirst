@@ -1,0 +1,77 @@
+import { useEffect, useState } from "react";
+import { MapContainer, TileLayer, GeoJSON, CircleMarker, Marker, Popup, Tooltip, Pane, ScaleControl, useMapEvents } from "react-leaflet";
+import L from "leaflet";
+import { LAYERS, DATA_BASE } from "./layers.js";
+import { estimateSite } from "./estimate.js";
+
+const noteIcon = L.divIcon({ className: "note-pin", html: "✎", iconSize: [26, 26], iconAnchor: [13, 26] });
+
+function ClickToAdd({ active, onPick }) {
+  useMapEvents({ click: (e) => active && onPick(e.latlng) });
+  return null;
+}
+
+// Fetches a layer's GeoJSON the first time it is switched on.
+function useLayerData(layer, visible) {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    if (!visible || data) return;
+    fetch(DATA_BASE + layer.file + ".geojson").then((r) => (r.ok ? r.json() : null)).then(setData).catch(() => setData(null));
+  }, [visible, data, layer.file]);
+  return data;
+}
+
+function Simple({ layer, visible, z }) {
+  const data = useLayerData(layer, visible);
+  if (!visible || !data) return null;
+  const isFill = layer.kind === "fill";
+  const style = { color: layer.color, weight: layer.weight, dashArray: layer.dash, fill: isFill, fillColor: layer.color, fillOpacity: isFill ? layer.fill : 0, opacity: 0.9 };
+  const onEach = (f, l) => f.properties?.name && l.bindTooltip(f.properties.name, { sticky: true });
+  const point = layer.kind === "point"
+    ? (f, ll) => L.circleMarker(ll, { radius: layer.size, color: "#fff", weight: 1.5, fillColor: layer.color, fillOpacity: 0.95 })
+    : undefined;
+  return <Pane name={layer.id} style={{ zIndex: z }}><GeoJSON data={data} style={style} onEachFeature={onEach} pointToLayer={point} /></Pane>;
+}
+
+function DataCentres({ layer, visible, z, scenario, onSelect, selected }) {
+  const data = useLayerData(layer, visible);
+  if (!visible || !data) return null;
+  return (
+    <Pane name="dc" style={{ zIndex: z }}>
+      {data.features.map((f) => {
+        const p = f.properties, [lon, lat] = f.geometry.coordinates;
+        const est = estimateSite(p)[scenario];
+        const r = Math.max(5, Math.min(46, Math.sqrt(est) / 22)); // circle AREA tracks litres/day
+        const sel = selected === p.osm_ids;
+        return (
+          <CircleMarker key={p.osm_ids} center={[lat, lon]} radius={r}
+            pathOptions={{ color: sel ? "#111827" : "#fff", weight: sel ? 3 : 1.5, fillColor: layer.color, fillOpacity: 0.62, dashArray: p.mw_sourced == null ? "3 3" : null }}
+            eventHandlers={{ click: () => onSelect({ ...p, lat, lon }) }}>
+            <Tooltip sticky>{p.name}</Tooltip>
+          </CircleMarker>
+        );
+      })}
+    </Pane>
+  );
+}
+
+export default function MapView({ visible, scenario, onSelect, selected, notes, addMode, onPick }) {
+  const z = (i) => 400 + i * 5;
+  return (
+    <MapContainer center={[51.5, -0.32]} zoom={10} zoomControl={false} className={addMode ? "map adding" : "map"}>
+      <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ' className="basemap"
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
+      <ScaleControl position="bottomright" />
+      <ClickToAdd active={addMode} onPick={onPick} />
+      {LAYERS.map((l, i) => l.kind === "dc"
+        ? <DataCentres key={l.id} layer={l} visible={visible[l.id]} z={z(i)} scenario={scenario} onSelect={onSelect} selected={selected?.osm_ids} />
+        : <Simple key={l.id} layer={l} visible={visible[l.id]} z={z(i)} />)}
+      <Pane name="notes" style={{ zIndex: 700 }}>
+        {notes.map((n) => (
+          <Marker key={n.id} position={[n.lat, n.lon]} icon={noteIcon}>
+            <Popup><b>{n.author || "Anonymous"}</b><br />{n.text}<br /><small>{new Date(n.created_at).toLocaleDateString()}</small></Popup>
+          </Marker>))}
+      </Pane>
+    </MapContainer>
+  );
+}
