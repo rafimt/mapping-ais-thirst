@@ -58,6 +58,11 @@ save(load("reservoirs").drop_duplicates("osm_id"), "reservoirs", ["name", "osm_i
 save(load("rivers"), "rivers", ["name"], simplify=0.00005)
 save(load("water_works"), "water_works", ["name", "man_made", "operator", "osm_id"])
 save(load("catchments"), "catchments", ["name"])
+wrz = load("water_resource_zones")
+if wrz is not None:
+    wrz["name"] = wrz.company + " (" + wrz.wrz_name + ")"
+    wrz["geometry"] = wrz.geometry.force_2d()
+    save(wrz, "water_resource_zones", ["name", "company", "wrz_name", "rzcode", "company_ty"], simplify=0.0002)
 for n, kw in (("boundaries", {}), ("water_supply", {}), ("residential", dict(simplify=0.0001, min_area_m2=20000))):
     g = load(n)
     if g is not None: save(g, n, ["name", "code", "man_made", "operator", "osm_id"], **kw)

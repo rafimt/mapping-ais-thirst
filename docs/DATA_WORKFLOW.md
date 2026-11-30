@@ -25,6 +25,7 @@ In QGIS this extent is written `-0.75,0.10,51.35,51.70 [EPSG:4326]` (west, east,
 | Residential areas | OpenStreetMap | `landuse=residential` (ways), downloaded in 16 smaller tiles because one request was too big | `residential.geojson` (39,709) |
 | River catchments | Environment Agency, "WFD River Waterbody Catchments Cycle 2" | Downloaded the `geojson.zip` from the dataset page on environment.data.gov.uk | `WFD_River_Water_Body_Catchments_Cycle_2_Classification_2019.geojson.zip`, then `catchments.geojson` |
 | Local authority boundaries | ONS Open Geography portal, Local Authority Districts December 2024, generalised (BUC) | Queried the ONS ArcGIS REST service for features intersecting the box; fields `LAD24CD` and `LAD24NM` | `boundaries.geojson` (51) |
+| Water resource zones | Environment Agency, "Water Resource Zones" | Queried the OGC API Features service (`bbox`, GeoJSON) | `water_resource_zones.geojson` (12 zones touch the box) |
 | Data centre power (MW) | Operator pages and third-party listings | Read by hand, one source URL per row | `dc_power.csv` |
 
 Notes
@@ -44,6 +45,7 @@ Notes
 | Residential areas | Drop areas under 20,000 m² (2 ha, measured in EPSG:27700), simplify by 0.0001 degrees, clip | 6,499 |
 | Catchments | Read the file (EPSG:27700), reproject to EPSG:4326, keep catchments touching the box, simplify by 0.0002 degrees, keep the name, clip | 76 |
 | Boundaries | Keep code and name, clip | 49 |
+| Water resource zones | Build a label "company (zone)", drop the third coordinate, simplify by 0.0002 degrees, clip | 11 (one zone only touched the box edge) |
 
 Everything ends in WGS84 (EPSG:4326), clipped to the box. The cleaned files are in `web/public/data`, which the map reads.
 
@@ -55,6 +57,7 @@ QGIS menu names below are for QGIS 3.40. Use Project > Properties > CRS to set t
 - **GeoJSON or CSV files:** Layer > Add Layer > Add Vector Layer, and pick the file. For `dc_power.csv` use Add Delimited Text Layer, with no geometry.
 - **OpenStreetMap (instead of the saved files):** the QuickOSM plugin (Vector > QuickOSM). Enter key and value, for example key `telecom`, value `data_center`, set the extent to the box, and run. Repeat for each tag in section 2.
 - **ONS boundaries:** Layer > Add Layer > Add ArcGIS REST Server Layer. Make a new connection to `https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services` and add "Local Authority Districts December 2024 Boundaries UK BUC".
+- **Water resource zones:** Layer > Add Layer > Add WFS / OGC API - Features Layer. New connection to `https://environment.data.gov.uk/spatialdata/water-resource-zones/ogc/features/v1`, version OGC API - Features, then add `Water_Resource_Zones`. (This menu step was not run in the QGIS window.) The publisher states "No Licence Provided".
 - **EA catchments:** download the zip from the EA dataset page, unzip, and add the GeoJSON.
 
 ### 4.2 Reproject (catchments only)

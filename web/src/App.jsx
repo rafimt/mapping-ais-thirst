@@ -146,6 +146,11 @@ export default function App() {
                   <input type="checkbox" checked={visible[l.id]} onChange={(e) => setVisible({ ...visible, [l.id]: e.target.checked })} />
                   <Swatch l={l} /><span className="n">{l.label}</span>
                 </label>))}
+              {LAYERS.filter((l) => l.group === g && l.colorBy && visible[l.id]).map((l) => (
+                <ul key={l.id} className="legend">
+                  {Object.entries(l.colorBy.colors).map(([name, c]) => <li key={name}><i style={{ background: c }} />{name}</li>)}
+                  <li className="mut">Licence not stated by the publisher. Planning zones, not legal supply areas.</li>
+                </ul>))}
             </section>))}
           <Notes notes={notes} addMode={addMode} setAddMode={setAddMode} draft={draft} setDraft={setDraft} onSave={saveNote} />
           <Admin notes={notes} onDelete={removeNote} />
@@ -154,6 +159,7 @@ export default function App() {
             © OpenStreetMap contributors, data under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Open Database Licence</a>.
             © Environment Agency copyright and/or database right 2015. All rights reserved.
             Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
+            Water resource zones: Contains Environment Agency information © Environment Agency and/or database rights. Some information used in this dataset is © water companies. No licence is provided by the publisher.
             Licence: <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">OGL v3.0</a>. Draft for review.
           </p>
         </div>

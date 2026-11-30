@@ -6,7 +6,7 @@ Status key: **Done**, **Partly**, **Not yet**. Evidence points to files in this 
 
 | # | Contract requirement | Status | Evidence and what is missing |
 |---|---|---|---|
-| 1 | Open spatial data sourced, clipped to the corridor and cleaned | **Partly** | See section 1. Everything is done except regulatory boundaries. |
+| 1 | Open spatial data sourced, clipped to the corridor and cleaned | **Done, with one flag** | See section 1. The regulatory boundary layer has no licence stated by its publisher. |
 | 2 | List of sources with licence and attribution for each dataset | **Done** | `docs/SOURCES.csv`. One row per dataset, with licence and attribution. The same attributions are shown in the map footer. |
 | 3 | Short note on which figures are estimates, and how | **Done** | `docs/ESTIMATES_NOTE.md` (short, for the client). Full method and evidence: `docs/water_estimation.md`. |
 | 4 | Working Leaflet web map, live link, a toggle per layer, own colour per layer | **Partly** | The map works locally (`web/`, React and Leaflet). Every layer has its own toggle and colour (`web/src/layers.js`). **No live link yet**: it needs the GitHub repository and GitHub Pages (workflow ready in `.github/workflows/pages.yml`). |
@@ -26,15 +26,15 @@ Status key: **Done**, **Partly**, **Not yet**. Evidence points to files in this 
 | River catchments | Environment Agency (WFD Cycle 2) | 76 | Yes, cut at the box edge | |
 | Residential areas | OpenStreetMap | 6,499 | Yes | Areas over 2 ha, simplified. 39,709 downloaded. |
 | Local authority boundaries | ONS (Dec 2024) | 49 | Yes, cut at the box edge | The administrative boundaries. |
-| **Regulatory boundaries (water companies)** | Environment Agency Water Resource Zones | **not added** | n/a | **Open.** See below. |
+| **Regulatory boundaries (water companies)** | Environment Agency Water Resource Zones | 11 | Yes | **Added, flagged: the publisher states "No Licence Provided".** Planning zones, not legal supply areas. Off by default in the map. |
 
 Corridor box: south 51.35, west -0.75, north 51.70, east 0.10 (WGS84). All data is in WGS84, and every layer was checked to sit inside the box. A QGIS project with all layers is at `qgis/mapping_ais_thirst.qgz`.
 
-### Regulatory boundaries: open point
-- The best open source found is the Environment Agency's **Water Resource Zones**. Twelve zones intersect the corridor: Thames Water (London; Slough, Wycombe and Aylesbury), Affinity Water (six zones), SES Water, South East Water (Bracknell), Essex and Suffolk Water, and Severn Trent (strategic grid).
-- **Licence:** the dataset page states "No Licence Provided". Attribution on the page: "Contains Environment Agency information © Environment Agency and/or database rights." and "Some information used in this dataset is © water companies".
+### Regulatory boundaries: added with a flag
+- Source: Environment Agency **Water Resource Zones**. Eleven zones lie in the corridor: Thames Water (London; Slough, Wycombe and Aylesbury), Affinity Water (six zones), SES Water, South East Water (Bracknell) and Essex and Suffolk Water. A twelfth, Severn Trent (strategic grid), only touches the edge of the box and is cut out.
+- **Licence:** the dataset page states "No Licence Provided". The layer is flagged in the map (name, legend, footer) and in `docs/SOURCES.csv`. Confirm reuse with the Environment Agency before publishing or printing it.
 - **What the zones are:** water-resource planning zones (supply operating boundaries), not necessarily the legal supply areas.
-- **Decision needed:** add the layer with the missing licence stated openly, or leave it out until the Environment Agency confirms reuse. It is not in the map yet.
+- Attribution on the page: "Contains Environment Agency information © Environment Agency and/or database rights." and "Some information used in this dataset is © water companies".
 - Dataset page: https://ckan.publishing.service.gov.uk/dataset/water-resource-zones168
 
 ## 2. Estimates in one paragraph
@@ -44,7 +44,7 @@ Water use at every data centre is calculated, not measured. Power is a cited fig
 - Shared notes: visitors can add notes without an account. An admin signs in with a password, sees all notes, deletes them, and exports CSV and GeoJSON. Protection is enforced by database rules in `docs/schema.sql`. Tested against a mocked backend only, not a real Supabase project.
 
 ## 4. To finish before 2 Dec
-1. Decide on the regulatory boundary layer (section 1).
+1. Ask the Environment Agency to confirm reuse of the Water Resource Zones (no licence stated).
 2. Create the GitHub repository, share it with the client, and push.
 3. Enable GitHub Pages and send the live link.
 4. Record the three Looms (`docs/LOOM_GUIDE.md`).

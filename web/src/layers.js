@@ -1,6 +1,9 @@
 // One entry per toggle. Order = draw order (bottom to top). `kind` picks the renderer in MapView.
 export const LAYERS = [
   { id: "boundaries",   label: "Local authority boundaries", group: "Governance",     kind: "line",    file: "boundaries",   color: "#6d28d9", dash: "6 4", weight: 1.5, on: true,  note: "ONS, Dec 2024 (OGL)" },
+  { id: "wrz",           label: "Water resource zones (licence not stated)", group: "Governance", kind: "fill", file: "water_resource_zones", color: "#475569", fill: 0.12, weight: 1.5, on: false,
+    colorBy: { prop: "company", colors: { "Thames Water": "#1e3a8a", "Affinity Water": "#c026d3", "SES Water": "#65a30d", "South East Water": "#ea580c", "Essex and Suffolk Water": "#854d0e" } },
+    note: "Environment Agency. Publisher states No Licence Provided. Resource-planning zones, not legal supply areas" },
   { id: "catchments",   label: "River catchments",           group: "Water",          kind: "fill",    file: "catchments",   color: "#0ea5a4", fill: 0.06,  weight: 1,   on: true,  note: "Environment Agency WFD (OGL)" },
   { id: "residential",  label: "Residential areas",          group: "People",         kind: "fill",    file: "residential",  color: "#f59e0b", fill: 0.35,  weight: 0,   on: false, note: "OpenStreetMap, over 2 ha (ODbL)" },
   { id: "reservoirs",   label: "Reservoirs",                 group: "Water",          kind: "fill",    file: "reservoirs",   color: "#2563eb", fill: 0.55,  weight: 1,   on: true,  note: "OpenStreetMap (ODbL)" },

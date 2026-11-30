@@ -27,6 +27,16 @@ def save(name, gj):
     json.dump(gj, open(os.path.join(OUT, name + ".geojson"), "w", encoding="utf-8"))
     print("saved", name, len(gj["features"]))
 
+WRZ = ("https://environment.data.gov.uk/spatialdata/water-resource-zones/ogc/features/v1/"
+       "collections/Water_Resource_Zones/items")
+
+def water_resource_zones():
+    """Environment Agency Water Resource Zones (publisher states 'No Licence Provided'), GeoJSON in WGS84."""
+    s, w, n, e = BBOX.split(",")
+    q = urllib.parse.urlencode({"f": "json", "bbox": f"{w},{s},{e},{n}", "limit": 100})
+    with urllib.request.urlopen(WRZ + "?" + q, timeout=180) as r:
+        return json.load(r)
+
 def residential(n=4):
     """Whole-corridor query times out, so fetch an n x n grid of tiles. Finished tiles are cached in
     data/_tiles, so a re-run after an Overpass outage only fetches the missing ones."""
@@ -50,6 +60,9 @@ def residential(n=4):
     if missing: raise RuntimeError(f"{missing} tiles missing, re-run later")
     return {"type": "FeatureCollection", "features": feats}
 
+if not os.path.exists(os.path.join(OUT, "water_resource_zones.geojson")):
+    try: save("water_resource_zones", water_resource_zones())
+    except Exception as ex: print("FAILED water_resource_zones", ex)
 if not os.path.exists(os.path.join(OUT, "residential.geojson")):
     try: save("residential", residential())
     except Exception as ex: print("FAILED residential", ex)

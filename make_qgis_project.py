@@ -17,6 +17,7 @@ app.initQgis()
 # Bottom to top, same order and colours as web/src/layers.js
 LAYERS = [
     ("boundaries",   "Local authority boundaries", "line",  {"line_color": "#6d28d9", "line_width": "0.4", "line_style": "dash"}),
+    ("water_resource_zones", "Water resource zones (licence not stated)", "fill", {"color": "71,85,105,30", "outline_color": "#475569", "outline_width": "0.4"}),
     ("catchments",   "River catchments",           "fill",  {"color": "14,165,164,25", "outline_color": "#0ea5a4", "outline_width": "0.25"}),
     ("residential",  "Residential areas",          "fill",  {"color": "245,158,11,90", "outline_style": "no"}),
     ("reservoirs",   "Reservoirs",                 "fill",  {"color": "37,99,235,140", "outline_color": "#2563eb", "outline_width": "0.25"}),

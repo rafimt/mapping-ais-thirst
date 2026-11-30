@@ -25,12 +25,15 @@ function Simple({ layer, visible, z }) {
   const data = useLayerData(layer, visible);
   if (!visible || !data) return null;
   const isFill = layer.kind === "fill";
-  const style = { color: layer.color, weight: layer.weight, dashArray: layer.dash, fill: isFill, fillColor: layer.color, fillOpacity: isFill ? layer.fill : 0, opacity: 0.9 };
+  const styleFor = (f) => {
+    const c = layer.colorBy?.colors[f.properties?.[layer.colorBy.prop]] ?? layer.color;
+    return { color: c, weight: layer.weight, dashArray: layer.dash, fill: isFill, fillColor: c, fillOpacity: isFill ? layer.fill : 0, opacity: 0.9 };
+  };
   const onEach = (f, l) => f.properties?.name && l.bindTooltip(f.properties.name, { sticky: true });
   const point = layer.kind === "point"
     ? (f, ll) => L.circleMarker(ll, { radius: layer.size, color: "#fff", weight: 1.5, fillColor: layer.color, fillOpacity: 0.95 })
     : undefined;
-  return <Pane name={layer.id} style={{ zIndex: z }}><GeoJSON data={data} style={style} onEachFeature={onEach} pointToLayer={point} /></Pane>;
+  return <Pane name={layer.id} style={{ zIndex: z }}><GeoJSON data={data} style={styleFor} onEachFeature={onEach} pointToLayer={point} /></Pane>;
 }
 
 function DataCentres({ layer, visible, z, scenario, onSelect, selected }) {

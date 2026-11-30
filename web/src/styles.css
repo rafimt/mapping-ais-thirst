@@ -36,3 +36,4 @@ dl{margin:12px 0 0;display:grid;grid-template-columns:70px 1fr;gap:4px 8px;font-
 .basemap{filter:grayscale(.85) contrast(.9) brightness(1.05)}
 .notelist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.notelist li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}.danger{color:var(--hot)}
 .how{font-size:12px;margin-top:6px}.how summary{cursor:pointer;color:var(--acc);font-weight:600}.how p{margin:6px 0}
+.legend{list-style:none;margin:2px 0 6px 34px;padding:0;font-size:12px}.legend li{display:flex;align-items:center;gap:6px;margin:2px 0}.legend i{width:10px;height:10px;border-radius:2px;flex:none}
