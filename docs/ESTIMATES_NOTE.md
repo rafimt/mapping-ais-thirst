@@ -1,60 +1,28 @@
 # Which figures are estimates, and how they were estimated
 
-Mapping AI's Thirst, London to Slough corridor. Draft for review, 30 Nov 2026. The full method and evidence are in `water_estimation.md`. Every claim below was checked against the project data and sources.
+Mapping AI's Thirst, London to Slough corridor. Draft for review, 1 Dec 2026.
 
-## 1. Which figures on the map are estimates?
+**Short answer: no figure on the map is an estimate.** The map shows only data that has a public source. Water use is **not calculated**, because the numbers needed to calculate it are not public for these sites.
 
-| Figure | Estimate? | Where it comes from |
-|---|---|---|
-| Water use at every data centre | **Yes, all 104 sites** | Calculated, never measured. No operator publishes site-level water use for these sites, and none was found. The map labels each figure "ESTIMATE". |
-| Power (MW) at 79 of 104 data centres | **Yes** | No published figure could be verified. Power is guessed from building footprint. These sites have a dashed circle outline. |
-| Power (MW) at 25 data centres | No, it comes from a cited source (21 operator pages, 4 third-party listings) | Solid circle outline. See the table in section 6. Google Waltham Cross (88 MW) is an Epoch AI satellite-based estimate, not a Google figure. |
-| Data centre locations and building footprints | No | OpenStreetMap contributors |
-| Rivers, reservoirs, water and wastewater works, pumping stations and towers | No | OpenStreetMap contributors |
-| Residential areas | No | OpenStreetMap contributors (areas over 2 ha, simplified) |
-| River catchments | No | Environment Agency |
-| Local authority boundaries | No | Office for National Statistics |
+## 1. What the data centre circles show
+- **Solid red circle:** the power (MW) published for that site. Circle area is proportional to the MW. Click a circle for the figure, whether it is IT load or facility power, how reliable the source is, and a link to the source. **25 of 104 sites.**
+- **Dashed grey circle:** no public power figure was found for that site. **79 of 104 sites.** No size is implied.
 
-## 2. How was water use estimated?
+## 2. What is not calculated, and why
+Water use at a data centre depends on several things that operators do not publish for these sites: the cooling type, how much of the site's power is actually used, the ratio of total to IT energy (PUE), and the water used per kWh (WUE). Nothing in the project assumes values for them, so **no litres per day are shown**.
 
-```
-litres per day = power in MW x 24 hours x utilisation / PUE x WUE
-```
+The power figures are capacity or design figures, not measured use over time. Most are published by the operator. A few come from third-party listings, and one (Google Waltham Cross, 88 MW) is a satellite-based estimate by Epoch AI, not a Google figure; it is labelled that way on its card.
 
-- **WUE** (water usage effectiveness) is litres of water consumed on site per kWh of IT power.
-- **PUE** (power usage effectiveness) is total facility energy divided by IT energy. The PUE step is skipped where the cited power figure is already IT load.
-- **Utilisation** is the share of design power actually drawn.
-- **Power** is the cited MW figure where there is one. Otherwise it is guessed from building footprint: 1.0, 2.5 or 5.0 kW per m² for the Low, Central and High cases.
+## 3. How the MW figures were found
+Each figure was read in the text of its source page (operator pages, a financial filing, listings). Figures that could not be read on the page, that were campus totals or planned capacity, or where sources disagreed, were left out. The sites, figures, source types and links are in the table below, and the rejected ones are in `water_estimation.md`.
 
-Three scenarios give a range, not one number:
+## 4. Published figures that were reviewed but are not used
+For context only, never applied to a site: the US average on-site WUE of 0.36 L/kWh in the Lawrence Berkeley National Laboratory 2024 report, and its note that some hyperscale operators report 0.1 to 0.3 L/kWh. Applying a US average to UK sites would be an assumption, so the map does not do it.
 
-| | Utilisation | PUE | WUE (L/kWh) |
-|---|---|---|---|
-| Low | 0.5 | 1.5 | 0.1 |
-| Central | 0.6 | 1.4 | 0.36 |
-| High | 0.8 | 1.3 | 1.8 |
+## 5. What would allow a water figure
+Measured or reported water use per site, from the operators, from Thames Water or the Environment Agency, or from planning documents that state cooling type and water demand. None was found. Until then, power (MW) is the only quantity shown.
 
-## 3. Which inputs are sourced and which are assumptions?
-
-- **WUE 0.36 (Central):** the US average site WUE in the Lawrence Berkeley National Laboratory *2024 United States Data Center Energy Usage Report* (LBNL-2001637), read in the report text.
-- **WUE 0.1 (Low):** consistent with the same report, which says some hyperscale facilities report 0.1 to 0.3 L/kWh.
-- **WUE 1.8 (High):** an **assumption**. It is widely quoted, but its source was not verified. The High case is therefore not a sourced value.
-- **Utilisation, PUE and footprint power density:** **modelling assumptions**, not published site data.
-
-## 4. How reliable are the numbers?
-
-- Use them for relative size and order of magnitude, not as measurements.
-- The Low to High range is wide on purpose, because the cooling type is unknown for most sites. Waterless or closed-loop sites use little water, evaporative sites use far more. A survey of 73 English sites found 51% use waterless cooling (techUK and Environment Agency, via press coverage; the full report was not read).
-- The least certain parts: the Google Waltham Cross figure (a third-party estimate from satellite imagery and a cooling model) and the Virtus per-building figures (the Virtus pages give them without an IT-load label; only the campus totals say "IT load"; the page does not say what is built or planned).
-
-## 5. What is not covered
-
-- **Consumption only:** the figures cover water consumed on site, not water withdrawn, and exclude water used to generate the electricity.
-- **US benchmark:** the 0.36 is a US average applied to UK sites. UK climate is cooler, so UK values may be lower.
-- **Capacity, not measured use:** the MW figures are design or capacity figures. None of the sites has measured consumption over time.
-- **Gaps:** 79 sites use the footprint guess. Operators, council planning documents or Thames Water's own data-centre figures would improve them.
-
-## 6. Sites with a cited power figure (25)
+## 6. Sites with a cited power figure
 
 | Site | MW | Basis | Source type | Source |
 |---|---|---|---|---|

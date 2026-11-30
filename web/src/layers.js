@@ -10,6 +10,6 @@ export const LAYERS = [
   { id: "rivers",       label: "Rivers",                     group: "Water",          kind: "line",    file: "rivers",       color: "#38bdf8", weight: 2,    on: true,  note: "OpenStreetMap (ODbL)" },
   { id: "water_works",  label: "Water and wastewater works", group: "Water",          kind: "point",   file: "water_works",  color: "#0369a1", size: 7,    on: true,  note: "OpenStreetMap (ODbL)" },
   { id: "water_supply", label: "Pumping stations, towers",   group: "Water",          kind: "point",   file: "water_supply", color: "#7c3aed", size: 5,    on: false, note: "OpenStreetMap (ODbL)" },
-  { id: "data_centres", label: "Data centres (water use)",   group: "Data centres",   kind: "dc",      file: "data_centres", color: "#e11d48", on: true,  note: "OpenStreetMap sites, water ESTIMATED" },
+  { id: "data_centres", label: "Data centres (published power, MW)",   group: "Data centres",   kind: "dc",      file: "data_centres", color: "#e11d48", on: true,  note: "OpenStreetMap sites; MW from cited sources where public" },
 ];
 export const DATA_BASE = import.meta.env.BASE_URL + "data/";

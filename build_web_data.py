@@ -72,7 +72,7 @@ inv = sites.sort_values("name").copy()
 inv["lat"], inv["lon"] = inv.geometry.y.round(5), inv.geometry.x.round(5)
 for c in ("mw_sourced", "mw_basis", "mw_conf", "mw_source", "mw_url"):
     if c not in inv: inv[c] = None
-inv["power_status"] = inv.mw_sourced.notna().map({True: "sourced", False: "not sourced (footprint estimate used)"})
+inv["power_status"] = inv.mw_sourced.notna().map({True: "sourced", False: "no public MW found"})
 cols = ["name", "operator", "postcode", "lat", "lon", "buildings", "footprint_m2", "mw_sourced", "mw_basis", "mw_conf", "mw_source", "mw_url", "power_status", "osm_ids"]
 inv[cols].rename(columns={"mw_sourced": "mw", "mw_conf": "mw_confidence"}).to_csv(
     os.path.join(here, "docs", "data_centre_inventory.csv"), index=False, encoding="utf-8")

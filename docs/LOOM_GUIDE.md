@@ -40,18 +40,18 @@ The cleaning in this repo was scripted in Python (`build_web_data.py`). Show it 
 ## 3. Building and styling the web layers (about 40 min) — milestone 1
 Folder: `web/`. Run `npm install` then `npm run dev`.
 
-1. **Tour of the map (4 min).** Layers on and off. Open a data centre card: estimate range, power source, "estimate" labels. Solid outline means cited power, dashed outline means a footprint guess.
-2. **Project structure (5 min).** `src/layers.js` (one entry per layer: colour, type, source note), `src/MapView.jsx` (Leaflet), `src/App.jsx` (sidebar), `src/estimate.js` (water formula), `public/data` (the GeoJSON).
+1. **Tour of the map (4 min).** Layers on and off. Open a data centre card: the MW figure, whether it is IT load or facility power, and the source link. A solid red circle means a cited MW; a dashed grey circle means no public MW was found.
+2. **Project structure (5 min).** `src/layers.js` (one entry per layer: colour, type, source note), `src/MapView.jsx` (Leaflet), `src/App.jsx` (sidebar), `src/power.js` (circle size from MW), `public/data` (the GeoJSON).
 3. **Add or restyle a layer (10 min).** Edit one entry in `layers.js`: change a colour, save, show the browser update. Explain the draw order (the list order is the layer order).
-4. **Water circles (8 min).** Open `estimate.js`. Walk through the formula and the three scenarios. Show that circle area follows litres per day. Run `npm test`.
+4. **Circle size (8 min).** Open `power.js`. Show that circle area is proportional to the published MW and that nothing else is used. Explain why no litres are calculated (the inputs are not public). Run `npm test`.
 5. **Colour logic and legend (5 min).** Why each layer has its own colour, and the greyscaled basemap so layers stand out.
 6. **Attribution (3 min).** Show the footer and say why it is legally required.
 7. **Build and deploy (5 min).** `npm run build`, and the GitHub Pages workflow in `.github/workflows/pages.yml`. Show the live link if it exists.
 
 ---
 
-## 4. Estimating water use (about 25 min) — recommended, not in the contract list
-Open `docs/water_estimation.md`. Walk through the formula, then the evidence table. Point out which numbers were read from a source, which are assumptions, and why 79 of 104 sites use a footprint guess. Show how to add a sourced MW row to `data/dc_power.csv` and re-run `python build_web_data.py`.
+## 4. Power data and why water use is not calculated (about 25 min) — recommended, not in the contract list
+Open `docs/water_estimation.md` and `docs/ESTIMATES_NOTE.md`. Show how a MW figure is verified (open the source page, find the number), the sources that were rejected and why, and which published figures were reviewed but not used. Show how to add a sourced MW row to `data/dc_power.csv` and re-run `python build_web_data.py`.
 
 ## 5. Shared annotations and admin (about 25 min) — milestone 2
 1. Create a free Supabase project. Run `docs/schema.sql` after replacing `ADMIN_EMAIL_HERE`.
@@ -65,7 +65,7 @@ Open `qgis/mapping_ais_thirst.qgz`. Create a Print Layout at A1 or A0, add map, 
 ---
 
 ## Say plainly in the recordings
-- 25 of 104 data centres have a sourced power figure; the rest are estimates.
-- Water numbers are calculated, never measured. Cooling type is unknown for almost every site.
+- 25 of 104 data centres have a sourced power figure; the other 79 have none published.
+- No litres of water use are shown: water use, cooling type, utilisation and PUE are not public for these sites.
 - The residential layer comes from OpenStreetMap, over 2 ha, simplified.
 - Water-company boundaries: state their status honestly (added or not yet).

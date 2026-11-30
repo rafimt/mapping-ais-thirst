@@ -1,105 +1,105 @@
 name,operator,postcode,lat,lon,buildings,footprint_m2,mw,mw_basis,mw_confidence,mw_source,mw_url,power_status,osm_ids
-Ark Data Centres - Longcross Park,Ark Data Centres,KT16 0EE,51.38053,-0.59462,1,7188,,,,,,not sourced (footprint estimate used),way/1481166632
-Ark Data Centres Meridian Park,Ark Data Centres,N9 0BD,51.61952,-0.04146,1,7394,,,,,,not sourced (footprint estimate used),way/131474700
-BA Boadicea House Data Centre,British Airways,,51.47132,-0.42327,1,5322,,,,,,not sourced (footprint estimate used),way/194508831
-Bloomberg Datacentre,,E14 9NN,51.49544,-0.01905,1,2298,,,,,,not sourced (footprint estimate used),way/194258564
-British Telecom Computer Centre,BT,,51.4856,-0.48305,1,6604,,,,,,not sourced (footprint estimate used),way/190449012
-Cable & Wireless Data Centre,Cable & Wireless,,51.50198,-0.00907,1,378,,,,,,not sourced (footprint estimate used),way/190297843
-CapitalLand - Croyden,CapitaLand Ascendas REIT,CR0 4GN,51.38456,-0.1374,1,6552,,,,,,not sourced (footprint estimate used),way/23571724
-China Mobile Slough,,,51.5195,-0.62828,1,4970,,,,,,not sourced (footprint estimate used),way/735444063
-Citibank Riverdale Data Centre,,SE13 7EX,51.46115,-0.0138,1,2528,,,,,,not sourced (footprint estimate used),way/431542356
-Colt London 4,Colt Data Centre Services,,51.50954,-0.3941,1,4978,,,,,,not sourced (footprint estimate used),way/1495920404
-Colt London West,Colt,NW10 6PW,51.53194,-0.25763,1,5297,,,,,,not sourced (footprint estimate used),way/706624303
-Csquare: LHR2 Docklands Data Center Campus,,E14 9NN,51.49476,-0.01914,1,1639,,,,,,not sourced (footprint estimate used),way/194258560
+Ark Data Centres - Longcross Park,Ark Data Centres,KT16 0EE,51.38053,-0.59462,1,7188,,,,,,no public MW found,way/1481166632
+Ark Data Centres Meridian Park,Ark Data Centres,N9 0BD,51.61952,-0.04146,1,7394,,,,,,no public MW found,way/131474700
+BA Boadicea House Data Centre,British Airways,,51.47132,-0.42327,1,5322,,,,,,no public MW found,way/194508831
+Bloomberg Datacentre,,E14 9NN,51.49544,-0.01905,1,2298,,,,,,no public MW found,way/194258564
+British Telecom Computer Centre,BT,,51.4856,-0.48305,1,6604,,,,,,no public MW found,way/190449012
+Cable & Wireless Data Centre,Cable & Wireless,,51.50198,-0.00907,1,378,,,,,,no public MW found,way/190297843
+CapitalLand - Croyden,CapitaLand Ascendas REIT,CR0 4GN,51.38456,-0.1374,1,6552,,,,,,no public MW found,way/23571724
+China Mobile Slough,,,51.5195,-0.62828,1,4970,,,,,,no public MW found,way/735444063
+Citibank Riverdale Data Centre,,SE13 7EX,51.46115,-0.0138,1,2528,,,,,,no public MW found,way/431542356
+Colt London 4,Colt Data Centre Services,,51.50954,-0.3941,1,4978,,,,,,no public MW found,way/1495920404
+Colt London West,Colt,NW10 6PW,51.53194,-0.25763,1,5297,,,,,,no public MW found,way/706624303
+Csquare: LHR2 Docklands Data Center Campus,,E14 9NN,51.49476,-0.01914,1,1639,,,,,,no public MW found,way/194258560
 CyrusOne LON2,CyrusOne,UB7 9FN,51.50276,-0.44635,1,8653,14.0,it,operator,CyrusOne page: delivers 14 MW of IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon2,sourced,way/221131413
 CyrusOne LON3,CyrusOne,SL1 4ST,51.52594,-0.62694,1,4651,9.0,it,operator,CyrusOne page: 9 MW IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon3,sourced,way/705065012
 CyrusOne LON4,CyrusOne,SL1 5PP,51.51654,-0.62892,1,11635,18.0,it,operator,CyrusOne page: 18 MW IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon4,sourced,way/787209296
 CyrusOne LON5,CyrusOne,SL1 5PP,51.51593,-0.62707,1,6926,18.0,it,operator,CyrusOne page: 18 MW IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon5,sourced,way/984002529
 CyrusOne London 1,CyrusOne,SL1 4QZ,51.52305,-0.62394,1,5760,9.0,it,operator,CyrusOne page: delivers 9 MW of IT capacity,https://www.cyrusone.com/data-centers/emea/london-uk-lon1,sourced,way/665572148
-Digital Realty LHR13,Digital Realty,,51.36831,-0.29111,1,6563,,,,,,not sourced (footprint estimate used),way/27756169
-Digital Realty LHR17,Digital Realty,,51.48167,-0.46035,1,3382,,,,,,not sourced (footprint estimate used),way/23439047
-Digital Realty LHR18,,EC1Y 1HQ,51.52425,-0.08652,1,1106,,,,,,not sourced (footprint estimate used),way/1482203073
-Digital Realty LHR19,Digital Realty,E14 9TR,51.49684,-0.01881,1,466,,,,,,not sourced (footprint estimate used),way/191842525
-Digital Realty LHR20,Digital Realty,E14 9SD,51.49982,-0.01109,1,1271,,,,,,not sourced (footprint estimate used),way/320724394
-Digital Realty LHR26,Digital Realty,SL1 4DG,51.51646,-0.61793,1,5912,,,,,,not sourced (footprint estimate used),way/447245008
-Digital Realty LHR27,Digital Realty,SL1 4DG,51.51671,-0.61885,1,5572,,,,,,not sourced (footprint estimate used),way/447320367
-Digital Realty London LON3,Digital Realty,E1 6QR,51.52157,-0.07313,1,2482,,,,,,not sourced (footprint estimate used),way/270426364
-Digital Realty Trust,Digital Realty Trust,E14 9FJ,51.50061,-0.01183,1,393,,,,,,not sourced (footprint estimate used),way/358447150
-Elasticity Slough,Elasticity,SL2 5EP,51.51206,-0.58812,1,2149,,,,,,not sourced (footprint estimate used),way/37960145
-Equinix LD10,Equinix,SL1 4QZ,51.52233,-0.62463,2,31649,,,,,,not sourced (footprint estimate used),way/665572144;way/702784280
-Equinix LD11x,Equinix,,51.52309,-0.63774,1,909,,,,,,not sourced (footprint estimate used),way/225909388
-Equinix LD12,Equinix,SL1 4NL,51.52394,-0.63761,1,3160,,,,,,not sourced (footprint estimate used),way/705064992
-Equinix LD3,Equinix,NW10 7PH,51.52887,-0.2778,1,2693,,,,,,not sourced (footprint estimate used),way/27618500
-Equinix LD4,Equinix,SL1 4NB,51.52347,-0.63607,1,7395,,,,,,not sourced (footprint estimate used),way/225909390
-Equinix LD5,Equinix,SL1 4AX,51.52202,-0.62925,1,14432,,,,,,not sourced (footprint estimate used),way/86528807
-Equinix LD6,Equinix,SL1 4PF;SL1 4NB,51.52458,-0.63521,1,6101,,,,,,not sourced (footprint estimate used),way/712277376
-Equinix LD7,Equinix,SL1 4LH,51.52555,-0.63456,1,10356,,,,,,not sourced (footprint estimate used),way/735444062
-Equinix LD8,Equinix,,51.49816,-0.01492,1,4175,,,,,,not sourced (footprint estimate used),way/1481564428
-Equinix LD9,Equinix,,51.531,-0.25588,2,17873,,,,,,not sourced (footprint estimate used),way/45131691;way/459613192
-Global Switch London East,Global Switch,E14 2AX,51.51094,-0.00343,1,6257,,,,,,not sourced (footprint estimate used),way/157178049
-Global Switch London North,Global Switch,E14 9YY,51.51111,-0.00557,1,7533,,,,,,not sourced (footprint estimate used),way/196783604
-Global Technical Realty London GB One,Global Technical Realty,,51.51767,-0.61838,1,9545,,,,,,not sourced (footprint estimate used),way/1482210622
+Digital Realty LHR13,Digital Realty,,51.36831,-0.29111,1,6563,,,,,,no public MW found,way/27756169
+Digital Realty LHR17,Digital Realty,,51.48167,-0.46035,1,3382,,,,,,no public MW found,way/23439047
+Digital Realty LHR18,,EC1Y 1HQ,51.52425,-0.08652,1,1106,,,,,,no public MW found,way/1482203073
+Digital Realty LHR19,Digital Realty,E14 9TR,51.49684,-0.01881,1,466,,,,,,no public MW found,way/191842525
+Digital Realty LHR20,Digital Realty,E14 9SD,51.49982,-0.01109,1,1271,,,,,,no public MW found,way/320724394
+Digital Realty LHR26,Digital Realty,SL1 4DG,51.51646,-0.61793,1,5912,,,,,,no public MW found,way/447245008
+Digital Realty LHR27,Digital Realty,SL1 4DG,51.51671,-0.61885,1,5572,,,,,,no public MW found,way/447320367
+Digital Realty London LON3,Digital Realty,E1 6QR,51.52157,-0.07313,1,2482,,,,,,no public MW found,way/270426364
+Digital Realty Trust,Digital Realty Trust,E14 9FJ,51.50061,-0.01183,1,393,,,,,,no public MW found,way/358447150
+Elasticity Slough,Elasticity,SL2 5EP,51.51206,-0.58812,1,2149,,,,,,no public MW found,way/37960145
+Equinix LD10,Equinix,SL1 4QZ,51.52233,-0.62463,2,31649,,,,,,no public MW found,way/665572144;way/702784280
+Equinix LD11x,Equinix,,51.52309,-0.63774,1,909,,,,,,no public MW found,way/225909388
+Equinix LD12,Equinix,SL1 4NL,51.52394,-0.63761,1,3160,,,,,,no public MW found,way/705064992
+Equinix LD3,Equinix,NW10 7PH,51.52887,-0.2778,1,2693,,,,,,no public MW found,way/27618500
+Equinix LD4,Equinix,SL1 4NB,51.52347,-0.63607,1,7395,,,,,,no public MW found,way/225909390
+Equinix LD5,Equinix,SL1 4AX,51.52202,-0.62925,1,14432,,,,,,no public MW found,way/86528807
+Equinix LD6,Equinix,SL1 4PF;SL1 4NB,51.52458,-0.63521,1,6101,,,,,,no public MW found,way/712277376
+Equinix LD7,Equinix,SL1 4LH,51.52555,-0.63456,1,10356,,,,,,no public MW found,way/735444062
+Equinix LD8,Equinix,,51.49816,-0.01492,1,4175,,,,,,no public MW found,way/1481564428
+Equinix LD9,Equinix,,51.531,-0.25588,2,17873,,,,,,no public MW found,way/45131691;way/459613192
+Global Switch London East,Global Switch,E14 2AX,51.51094,-0.00343,1,6257,,,,,,no public MW found,way/157178049
+Global Switch London North,Global Switch,E14 9YY,51.51111,-0.00557,1,7533,,,,,,no public MW found,way/196783604
+Global Technical Realty London GB One,Global Technical Realty,,51.51767,-0.61838,1,9545,,,,,,no public MW found,way/1482210622
 Google Datacentre Waltham Cross,Google,,51.69614,-0.04891,1,120601,88.0,it,third-party estimate (Epoch AI),"Epoch AI page: supported by 88 MW of IT power; based on satellite imagery and a cooling equipment power model, not a Google figure",https://epoch.ai/data/ai-data-centers/directory/google-waltham-cross,sourced,way/795170874
-IP House London Datacentre,IP House,E14 0JF,51.51543,0.00195,1,2065,,,,,,not sourced (footprint estimate used),way/270023895
+IP House London Datacentre,IP House,E14 0JF,51.51543,0.00195,1,2065,,,,,,no public MW found,way/270023895
 Iron Mountain LON-2,Iron Mountain,,51.52056,-0.62154,1,8296,27.0,facility,operator (label not stated),Iron Mountain page: LON-2 is a greenfield data center with 27 MW built for hyperscale requirements,https://www.ironmountain.com/en-gb/data-centers/locations/london-data-center,sourced,way/81633882
-Iron Mountain LON-3,Iron Mountain,SL1 4PF,51.52032,-0.62037,1,4542,,,,,,not sourced (footprint estimate used),way/1493499783
+Iron Mountain LON-3,Iron Mountain,SL1 4PF,51.52032,-0.62037,1,4542,,,,,,no public MW found,way/1493499783
 Iron Mountain London LON-1,Iron Mountain,SL1 4JU,51.5268,-0.63334,1,14750,8.7,facility,operator (label not stated),"Iron Mountain page: LON-1 offers 17,000 square meters and 8.7 MW",https://www.ironmountain.com/en-gb/data-centers/locations/london-data-center,sourced,way/393243674
-Kao Data KLON-05,Kao Data,,51.54536,-0.36397,1,7402,,,,,,not sourced (footprint estimate used),way/222789497
-Kao Data KLON-06,Kao Data,SL1 4AN,51.5156,-0.61633,1,16542,,,,,,not sourced (footprint estimate used),way/447245009
-Kyndryl UK Ltd,,,51.54251,-0.33664,1,5677,,,,,,not sourced (footprint estimate used),way/218905097
-LDeX 1,LDeX Group,,51.56819,-0.23085,1,1746,,,,,,not sourced (footprint estimate used),way/38242832
-London Stock Exchange datacenter,,E14 9NN,51.49593,-0.01831,1,913,,,,,,not sourced (footprint estimate used),way/115238482
-Lumen,Lumen Technologies,,51.52292,-0.61712,1,2424,,,,,,not sourced (footprint estimate used),way/459600829
-Morgan Stanley Data Centre,Morgan Stanley,,51.46666,-0.39647,1,27679,,,,,,not sourced (footprint estimate used),way/44610344
+Kao Data KLON-05,Kao Data,,51.54536,-0.36397,1,7402,,,,,,no public MW found,way/222789497
+Kao Data KLON-06,Kao Data,SL1 4AN,51.5156,-0.61633,1,16542,,,,,,no public MW found,way/447245009
+Kyndryl UK Ltd,,,51.54251,-0.33664,1,5677,,,,,,no public MW found,way/218905097
+LDeX 1,LDeX Group,,51.56819,-0.23085,1,1746,,,,,,no public MW found,way/38242832
+London Stock Exchange datacenter,,E14 9NN,51.49593,-0.01831,1,913,,,,,,no public MW found,way/115238482
+Lumen,Lumen Technologies,,51.52292,-0.61712,1,2424,,,,,,no public MW found,way/459600829
+Morgan Stanley Data Centre,Morgan Stanley,,51.46666,-0.39647,1,27679,,,,,,no public MW found,way/44610344
 NTT Slough 2,NTT,SL1 4BG,51.51702,-0.61602,1,3072,1.8,it,operator,NTT page: Slough 2 offers 1.8MW of critical IT load,https://www.nttdata.com/en-ae/services/global-data-centers/global-locations/emea/london-data-centers/slough-2-data-center,sourced,way/447245005
 NTT Slough 3,NTT,SL1 4BG,51.51637,-0.61466,1,2900,2.7,it,operator,NTT page: Slough 3 provides 2.7MW of critical IT load,https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/london-data-centers/slough-3-data-center,sourced,way/447245010
-Options Park Royal Data Centre,Options Technology Ltd.,NW10 7NU,51.53475,-0.26083,1,771,,,,,,not sourced (footprint estimate used),way/706624099
+Options Park Royal Data Centre,Options Technology Ltd.,NW10 7NU,51.53475,-0.26083,1,771,,,,,,no public MW found,way/706624099
 Pulsant Maidenhead,Pulsant,,51.50005,-0.70832,2,1751,1.0,it,operator (page is the SE-2 site),Pulsant page: Total IT power 1MW (Maidenhead SE-2). The map groups two OSM buildings under this name,https://www.pulsant.com/services/colocation/maidenhead-datacentre/,sourced,way/49602062;way/49602063
-Pulsant South London,Pulsant,,51.35359,-0.11955,1,3352,,,,,,not sourced (footprint estimate used),way/180779572
-Pure DC London Brent Cross,Pure DC,,51.57059,-0.23715,1,11584,,,,,,not sourced (footprint estimate used),way/38246899
-Rackspace London 8,Rackspace,UB3 4AZ,51.50137,-0.42889,1,3085,,,,,,not sourced (footprint estimate used),way/37868350
-Rackspace London Slough (LON3),Rackspace,,51.52009,-0.61896,1,4328,,,,,,not sourced (footprint estimate used),way/81633700
-Redcentric London City,Redcentric,EC2A 4HB,51.52293,-0.08288,1,307,,,,,,not sourced (footprint estimate used),way/164527297
-Redwire,,,51.5128,-0.30992,1,547,,,,,,not sourced (footprint estimate used),way/1543080891
-Segro Croydon (Morgan Stanley),Morgan Stanley,,51.38398,-0.1359,1,11848,,,,,,not sourced (footprint estimate used),way/23571722
+Pulsant South London,Pulsant,,51.35359,-0.11955,1,3352,,,,,,no public MW found,way/180779572
+Pure DC London Brent Cross,Pure DC,,51.57059,-0.23715,1,11584,,,,,,no public MW found,way/38246899
+Rackspace London 8,Rackspace,UB3 4AZ,51.50137,-0.42889,1,3085,,,,,,no public MW found,way/37868350
+Rackspace London Slough (LON3),Rackspace,,51.52009,-0.61896,1,4328,,,,,,no public MW found,way/81633700
+Redcentric London City,Redcentric,EC2A 4HB,51.52293,-0.08288,1,307,,,,,,no public MW found,way/164527297
+Redwire,,,51.5128,-0.30992,1,547,,,,,,no public MW found,way/1543080891
+Segro Croydon (Morgan Stanley),Morgan Stanley,,51.38398,-0.1359,1,11848,,,,,,no public MW found,way/23571722
 Serverfarm LON1 – London Data Center,Serverfarm,,51.44666,-0.45427,1,4490,11.4,it,operator,Serverfarm page spec block: Utility 18MVA; IT 11.4MW at N+1,https://www.serverfarmllc.com/london-data-center/,sourced,way/154430569
-Six Degrees Data Centre,Six Degrees,,51.49364,0.03067,2,3841,,,,,,not sourced (footprint estimate used),way/375842477;way/375842478
-Sky,,E1 6PU,51.51737,-0.07107,1,1291,,,,,,not sourced (footprint estimate used),way/267568325
-Soverign Data Centre - Metro Point,Sovereign Business Integration Group,EN4 9JQ,51.65146,-0.15036,1,667,,,,,,not sourced (footprint estimate used),way/43126267
-Spectrum House,,SL6 7FW,51.52875,-0.72541,1,2014,,,,,,not sourced (footprint estimate used),way/49695385
-Stellanor London East,Stellanor Data Centers,E1 8EE,51.51394,-0.07247,1,1214,,,,,,not sourced (footprint estimate used),way/100299967
-Stellanor London North,Stellanor Data Centers,EC1V 7AH,51.52899,-0.10011,1,4331,,,,,,not sourced (footprint estimate used),way/44107140
-Stellanor London West,Stellanor,TW4 6ER,51.46829,-0.39736,1,10643,,,,,,not sourced (footprint estimate used),way/254132701
-Tata Stratford,Tata Communications,,51.54246,0.00252,1,1158,,,,,,not sourced (footprint estimate used),way/1322919061
-Telehouse East,Telehouse,E14 2AA,51.51151,-0.00126,1,1748,,,,,,not sourced (footprint estimate used),way/206625804
-Telehouse North,Telehouse,E14 2AA,51.51205,-0.00196,1,3255,,,,,,not sourced (footprint estimate used),way/206625800
+Six Degrees Data Centre,Six Degrees,,51.49364,0.03067,2,3841,,,,,,no public MW found,way/375842477;way/375842478
+Sky,,E1 6PU,51.51737,-0.07107,1,1291,,,,,,no public MW found,way/267568325
+Soverign Data Centre - Metro Point,Sovereign Business Integration Group,EN4 9JQ,51.65146,-0.15036,1,667,,,,,,no public MW found,way/43126267
+Spectrum House,,SL6 7FW,51.52875,-0.72541,1,2014,,,,,,no public MW found,way/49695385
+Stellanor London East,Stellanor Data Centers,E1 8EE,51.51394,-0.07247,1,1214,,,,,,no public MW found,way/100299967
+Stellanor London North,Stellanor Data Centers,EC1V 7AH,51.52899,-0.10011,1,4331,,,,,,no public MW found,way/44107140
+Stellanor London West,Stellanor,TW4 6ER,51.46829,-0.39736,1,10643,,,,,,no public MW found,way/254132701
+Tata Stratford,Tata Communications,,51.54246,0.00252,1,1158,,,,,,no public MW found,way/1322919061
+Telehouse East,Telehouse,E14 2AA,51.51151,-0.00126,1,1748,,,,,,no public MW found,way/206625804
+Telehouse North,Telehouse,E14 2AA,51.51205,-0.00196,1,3255,,,,,,no public MW found,way/206625800
 Telehouse North Two,Telehouse,E14 2AA,51.5121,-0.00055,1,3632,18.5,facility,third-party (Baxtel table),"Baxtel table row: Telehouse North Two, 259000, 18.5, column Power (MW)",https://baxtel.com/data-center/telehouse-london-docklands-north-east-west,sourced,way/497956675
 Telehouse South,Telehouse,E14 2EH,51.50707,-0.00346,1,3396,18.0,facility,operator (label not stated),Telehouse page: Total power capacity 18MW (2.7MW per floor),https://www.telehouse.net/data-centre-services/uk/london/,sourced,way/193806160
 Telehouse West,Telehouse,E14 2AA,51.51122,-0.00228,1,3261,8.0,facility,third-party (Baxtel table),"Baxtel table row: Telehouse West, 50000, 8, column Power (MW)",https://baxtel.com/data-center/telehouse-london-docklands-north-east-west,sourced,way/34160179
-Telstra London Hosting Centre,Telstra International,E14 9NN,51.49446,-0.0188,1,3352,,,,,,not sourced (footprint estimate used),way/115238481
-The Chess Building,CapitaLand Ascendas REIT,WD18 8UA,51.64289,-0.42767,1,10776,,,,,,not sourced (footprint estimate used),way/460246772
-UBS Data Centre,UBS,,51.50677,-0.42715,1,7094,,,,,,not sourced (footprint estimate used),way/459589221
-VIRTUS LONDON2,VIRTUS,,51.49637,-0.40449,1,6188,,,,,,not sourced (footprint estimate used),way/712298673
+Telstra London Hosting Centre,Telstra International,E14 9NN,51.49446,-0.0188,1,3352,,,,,,no public MW found,way/115238481
+The Chess Building,CapitaLand Ascendas REIT,WD18 8UA,51.64289,-0.42767,1,10776,,,,,,no public MW found,way/460246772
+UBS Data Centre,UBS,,51.50677,-0.42715,1,7094,,,,,,no public MW found,way/459589221
+VIRTUS LONDON2,VIRTUS,,51.49637,-0.40449,1,6188,,,,,,no public MW found,way/712298673
 VIRTUS LONDON9,,,51.51884,-0.61896,1,9798,24.0,it,operator,"Virtus Slough page: LONDON9 24MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus,sourced,way/787209399
 VIRTUS London 11,,SL1 4EQ,51.51896,-0.62625,1,4652,13.3,it,operator,"Virtus Slough page: LONDON11 13.3MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus,sourced,way/1313579347
 VIRTUS London 4,VIRTUS,SL1 4QZ,51.52278,-0.62136,1,14027,26.6,it,operator,"Virtus Slough page: LONDON4 26.6MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus,sourced,way/459572486
-Vantage Data Centers LHR1,Vantage Data Centers,,51.52768,-0.25518,1,4450,,,,,,not sourced (footprint estimate used),way/1481464835
-Vantage LHR2,,,51.53297,-0.25923,1,3176,,,,,,not sourced (footprint estimate used),way/1481464832
-Verizon UK4,Verizon,,51.45954,-0.40994,1,3038,,,,,,not sourced (footprint estimate used),way/187251460
+Vantage Data Centers LHR1,Vantage Data Centers,,51.52768,-0.25518,1,4450,,,,,,no public MW found,way/1481464835
+Vantage LHR2,,,51.53297,-0.25923,1,3176,,,,,,no public MW found,way/1481464832
+Verizon UK4,Verizon,,51.45954,-0.40994,1,3038,,,,,,no public MW found,way/187251460
 Verizon UK5,Verizon,NW1 0QG,51.53769,-0.13222,1,6087,2.4,facility,third-party (Inflect),Inflect page: the facility boasts a power capacity of 2.4 MW,https://inflect.com/building/8245c50c-e79f-488d-9f59-c8ee34be8342/verizon/datacenter/business-centre-uk5,sourced,way/1545872018
-Verne Global London Data Centre,Verne Global,,51.52358,-0.10082,1,1403,,,,,,not sourced (footprint estimate used),way/33503496
-Virgin Media O2 Slough,Virgin Media,,51.52494,-0.63781,1,5605,,,,,,not sourced (footprint estimate used),way/225909384
-Virtual Internet UK,,E16 1PW,51.51665,0.02335,1,1603,,,,,,not sourced (footprint estimate used),way/1001246921
-Virtus LONDON1,,EN1 1TX,51.6519,-0.05536,1,3649,,,,,,not sourced (footprint estimate used),way/240952254
+Verne Global London Data Centre,Verne Global,,51.52358,-0.10082,1,1403,,,,,,no public MW found,way/33503496
+Virgin Media O2 Slough,Virgin Media,,51.52494,-0.63781,1,5605,,,,,,no public MW found,way/225909384
+Virtual Internet UK,,E16 1PW,51.51665,0.02335,1,1603,,,,,,no public MW found,way/1001246921
+Virtus LONDON1,,EN1 1TX,51.6519,-0.05536,1,3649,,,,,,no public MW found,way/240952254
 Virtus London 10,Virtus,SL1 4PN,51.52142,-0.62096,1,3131,6.6,it,operator,"Virtus Slough page: LONDON10 6.6MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus,sourced,way/459600800
 Virtus London 12,Virtus,,51.52176,-0.62014,1,7003,21.0,it,operator,"Virtus Slough page: LONDON12 21MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus,sourced,way/1493499780
-Virtus London 14,Virtus,,51.50481,-0.44416,1,8961,,,,,,not sourced (footprint estimate used),way/658909713
+Virtus London 14,Virtus,,51.50481,-0.44416,1,8961,,,,,,no public MW found,way/658909713
 Virtus London 3,Virtus,SL1 4QZ,51.52205,-0.62169,1,2476,7.2,it,operator,"Virtus Slough page: LONDON3 7.2MW. Page campus total 145.5MW of IT load, but listed buildings sum to 132.2MW",https://virtusdatacentres.com/locations/slough-campus,sourced,way/705065014
 Virtus London5,Virtus,,51.50954,-0.45429,1,10032,24.0,it,operator,"Virtus Stockley Park page: LONDON5 24MW. Page campus total 112.5MW of IT load, but listed buildings sum to 72.5MW; LONDON8 and LONDON14 have no figure",https://virtusdatacentres.com/locations/stockley-park-campus,sourced,way/705085806
 Virtus London6,Virtus,,51.51058,-0.4538,1,7456,16.0,it,operator,"Virtus Stockley Park page: LONDON6 16MW. Page campus total 112.5MW of IT load, but listed buildings sum to 72.5MW; LONDON8 and LONDON14 have no figure",https://virtusdatacentres.com/locations/stockley-park-campus,sourced,way/705085805
 Virtus London7,Virtus,,51.51089,-0.45673,1,13441,32.5,it,operator,"Virtus Stockley Park page: LONDON7 32.5MW. Page campus total 112.5MW of IT load, but listed buildings sum to 72.5MW; LONDON8 and LONDON14 have no figure",https://virtusdatacentres.com/locations/stockley-park-campus,sourced,way/705085807
-Virtus London8,Virtus,,51.50977,-0.45717,1,9340,,,,,,not sourced (footprint estimate used),way/838801558
-Visa London,,W2 6TT,51.51893,-0.18047,1,2139,,,,,,not sourced (footprint estimate used),way/42031440
-WRN Broadcast,,,51.48172,-0.12607,1,673,,,,,,not sourced (footprint estimate used),way/190845697
-Yondr (unnamed site),Yondr,,51.51304,-0.57826,3,34789,,,,,,not sourced (footprint estimate used),way/1481787910;way/1481787911;way/1481787912
-colt (unnamed site),colt,,51.5243,-0.07922,1,1183,,,,,,not sourced (footprint estimate used),way/164243077
+Virtus London8,Virtus,,51.50977,-0.45717,1,9340,,,,,,no public MW found,way/838801558
+Visa London,,W2 6TT,51.51893,-0.18047,1,2139,,,,,,no public MW found,way/42031440
+WRN Broadcast,,,51.48172,-0.12607,1,673,,,,,,no public MW found,way/190845697
+Yondr (unnamed site),Yondr,,51.51304,-0.57826,3,34789,,,,,,no public MW found,way/1481787910;way/1481787911;way/1481787912
+colt (unnamed site),colt,,51.5243,-0.07922,1,1183,,,,,,no public MW found,way/164243077

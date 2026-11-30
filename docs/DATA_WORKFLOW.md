@@ -86,7 +86,7 @@ Vector > Geometry Tools > Simplify. Tolerance is in degrees for EPSG:4326: 0.000
 3. Vector > Geoprocessing Tools > Dissolve, on the field `key`. Use "Aggregate" statistics to sum `footprint_m2`.
 4. Vector > Geometry Tools > Centroids, then reproject back to EPSG:4326.
 5. Vector > Data Management Tools > Join Attributes by Field Value. Join `dc_power.csv` to the points, matching the cleaned `key` (apply the same `regexp_replace(lower(...))` expression to the CSV `name` column).
-6. Sites with no match keep an empty `mw`. These are the 79 sites that use the footprint estimate.
+6. Sites with no match keep an empty `mw`. These are the 79 sites with no public MW figure.
 
 ### 4.8 Save
 Right-click the layer > Export > Save Features As > GeoJSON, CRS EPSG:4326.

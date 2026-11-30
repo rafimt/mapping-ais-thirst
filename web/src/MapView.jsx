@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, GeoJSON, CircleMarker, Marker, Popup, Tooltip, Pane, ScaleControl, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import { LAYERS, DATA_BASE } from "./layers.js";
-import { estimateSite } from "./estimate.js";
+import { radiusForMw, NO_MW_RADIUS } from "./power.js";
 
 const noteIcon = L.divIcon({ className: "note-pin", html: "✎", iconSize: [26, 26], iconAnchor: [13, 26] });
 
@@ -36,21 +36,22 @@ function Simple({ layer, visible, z }) {
   return <Pane name={layer.id} style={{ zIndex: z }}><GeoJSON data={data} style={styleFor} onEachFeature={onEach} pointToLayer={point} /></Pane>;
 }
 
-function DataCentres({ layer, visible, z, scenario, onSelect, selected }) {
+function DataCentres({ layer, visible, z, onSelect, selected }) {
   const data = useLayerData(layer, visible);
   if (!visible || !data) return null;
   return (
     <Pane name="dc" style={{ zIndex: z }}>
       {data.features.map((f) => {
         const p = f.properties, [lon, lat] = f.geometry.coordinates;
-        const est = estimateSite(p)[scenario];
-        const r = Math.max(5, Math.min(46, Math.sqrt(est) / 22)); // circle AREA tracks litres/day
+        const hasMw = p.mw_sourced != null;
         const sel = selected === p.osm_ids;
+        const style = hasMw
+          ? { color: sel ? "#111827" : "#fff", weight: sel ? 3 : 1.5, fillColor: layer.color, fillOpacity: 0.62 }
+          : { color: sel ? "#111827" : "#64748b", weight: sel ? 3 : 1.5, fillColor: "#ffffff", fillOpacity: 0.5, dashArray: "3 3" };
         return (
-          <CircleMarker key={p.osm_ids} center={[lat, lon]} radius={r}
-            pathOptions={{ color: sel ? "#111827" : "#fff", weight: sel ? 3 : 1.5, fillColor: layer.color, fillOpacity: 0.62, dashArray: p.mw_sourced == null ? "3 3" : null }}
+          <CircleMarker key={p.osm_ids} center={[lat, lon]} radius={hasMw ? radiusForMw(p.mw_sourced) : NO_MW_RADIUS} pathOptions={style}
             eventHandlers={{ click: () => onSelect({ ...p, lat, lon }) }}>
-            <Tooltip sticky>{p.name}</Tooltip>
+            <Tooltip sticky>{p.name}{hasMw ? `: ${p.mw_sourced} MW` : ": no public MW found"}</Tooltip>
           </CircleMarker>
         );
       })}
@@ -58,7 +59,7 @@ function DataCentres({ layer, visible, z, scenario, onSelect, selected }) {
   );
 }
 
-export default function MapView({ visible, scenario, onSelect, selected, notes, addMode, onPick }) {
+export default function MapView({ visible, onSelect, selected, notes, addMode, onPick }) {
   const z = (i) => 400 + i * 5;
   return (
     <MapContainer center={[51.5, -0.32]} zoom={10} zoomControl={false} className={addMode ? "map adding" : "map"}>
@@ -67,7 +68,7 @@ export default function MapView({ visible, scenario, onSelect, selected, notes, 
       <ScaleControl position="bottomright" />
       <ClickToAdd active={addMode} onPick={onPick} />
       {LAYERS.map((l, i) => l.kind === "dc"
-        ? <DataCentres key={l.id} layer={l} visible={visible[l.id]} z={z(i)} scenario={scenario} onSelect={onSelect} selected={selected?.osm_ids} />
+        ? <DataCentres key={l.id} layer={l} visible={visible[l.id]} z={z(i)} onSelect={onSelect} selected={selected?.osm_ids} />
         : <Simple key={l.id} layer={l} visible={visible[l.id]} z={z(i)} />)}
       <Pane name="notes" style={{ zIndex: 700 }}>
         {notes.map((n) => (

@@ -1,27 +1,12 @@
-# How data centre water use is estimated
+# Why water use is not calculated, and where the power figures come from
 
-Operators almost never publish water use for a single site. Every figure on the map is an **estimate** and is labelled so. The code is `web/src/estimate.js`.
+The map shows only published power (MW) for each data centre, with a source per figure. **It does not calculate water use.** Doing so needs the cooling type, utilisation, PUE (total facility energy divided by IT energy) and WUE (litres of water per kWh of IT energy) of each site. Operators do not publish these for the sites on the map, and the project does not assume them. An earlier version of the map estimated litres per day from assumed values; that model was removed on 1 Dec 2026.
 
-## Formula
+What the map does: circle area is proportional to the cited MW. Sites with no public MW are shown as dashed grey circles with no size.
 
-```
-litres per day = facility MW x 1000 x 24 x utilisation / PUE x WUE
-```
+Published figures reviewed for context (they are not applied to any site) are in the next table.
 
-- **facility MW**: a sourced figure if one is in `data/dc_power.csv`, otherwise building footprint (m², from OpenStreetMap) x power density (kW/m²).
-- **utilisation**: share of design power really drawn.
-- **PUE**: facility energy divided by IT energy. WUE is defined per IT kWh, so we divide by PUE.
-- **WUE**: litres of water consumed on site per IT kWh.
-
-## Scenarios
-
-| | Density kW/m² | Utilisation | PUE | WUE L/kWh | Meaning |
-|---|---|---|---|---|---|
-| Low | 1.0 | 0.5 | 1.5 | 0.1 | Mostly waterless / closed loop |
-| Central | 2.5 | 0.6 | 1.4 | 0.36 | US average site WUE |
-| High | 5.0 | 0.8 | 1.3 | 1.8 | Evaporative cooling, busy site |
-
-## Evidence
+## Published figures reviewed (none is used in the map)
 
 | Figure | Value | Source | Status |
 |---|---|---|---|
@@ -29,19 +14,18 @@ litres per day = facility MW x 1000 x 24 x utilisation / PUE x WUE
 | Indirect water (power generation), US 2023 | 4.52 L/kWh | Same report, p. 57 | Read in the report text. US grid. UK grid is different, so not used |
 | Hyperscale WUE reported | 0.1-0.3 L/kWh | Same report, p. 47 | Read in the report text |
 | Equinix WUE 2023 | 1.07 portfolio, 1.63 evaporative sites | Equinix blog (Nov 2024), via search snippet | NOT VERIFIED: page returned 403 and was not read. Not used in any calculation. Do not cite until read |
-| About 1.8 L/kWh "industry average" | 1.8 | Orange Business infographic, others | NOT VERIFIED, origin unclear. Used only as the High case, so the High scenario is an assumption, not a sourced value |
+| About 1.8 L/kWh "industry average" | 1.8 | Orange Business infographic, others | NOT VERIFIED, origin unclear. Not used anywhere |
 | English sites by cooling | 51% waterless, 64% under 10,000 m³/yr, 4% over 100,000 m³/yr (73 sites, built with the Environment Agency) | techUK, *Understanding data centre water use in England* (Aug 2025) | Read in ITPro and wired-gov press coverage. Full report needs a login and was not read |
 | Thames Water Slough case | One proposed site applied for 25 L/s (about 2,160 m³/day) | Thames Water to Financial Times, 2022, via DCD | NOT VERIFIED, secondhand through search text. Not used in any calculation |
 | Regional demand | Evaporative cooling for all planned sites in London and the South East could need about 10% of London's supply | Imperial College evidence, 2026 | NOT VERIFIED, search text only. Not used in any calculation |
-| Per-person home water use | 136.5 L/person/day, England 2024-25 (140.3 dry-year adjusted) | Environment Agency, [Water resources 2024 to 2025](https://www.gov.uk/government/publications/water-resources-2024-2025-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2024-to-2025-analysis-of-the-water-industrys-annual-water-resources-performance) | Seen in search result text, page not opened. Used for the "people" equivalent. No per-household figure is used because occupancy was not verified |
+| Per-person home water use | 136.5 L/person/day, England 2024-25 (140.3 dry-year adjusted) | Environment Agency, [Water resources 2024 to 2025](https://www.gov.uk/government/publications/water-resources-2024-2025-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2024-to-2025-analysis-of-the-water-industrys-annual-water-resources-performance) | Seen in search result text, page not opened. Not used anywhere |
 
-## What is weak
+## What is missing
 
-1. **Power is the biggest gap.** Footprint x density is a crude proxy, especially for multi-storey buildings. The low-to-high range is wide on purpose. Replace it per site with MW from operator pages, planning documents or the Thames Water data request. Add rows to `data/dc_power.csv` (`name,mw,basis,confidence,source,url`; basis is `it` or `facility`) and run `python build_web_data.py`.
-2. **Cooling type is unknown per site.** WUE of 0 to 1.8 is a factor of many. Operator sustainability reports and planning applications often state it.
-3. **Consumption vs withdrawal.** Figures above are consumption (water lost on site). Withdrawal is larger.
-4. **Indirect water** (power station water) is not included. Say so on the poster.
-5. **LBNL is US data.** UK climate is cooler, so UK WUE is probably lower than the US average.
+1. **Power for 79 of 104 sites:** no public figure was found, or the figure could not be verified.
+2. **Water use, cooling type, utilisation and PUE per site:** not public, so not shown.
+3. **MW figures are capacity or design figures**, not measured consumption over time.
+4. **Third-party figures** (listings, and the Epoch AI satellite-based estimate for Google Waltham Cross) are the least reliable.
 
 ## Best next sources to check by hand
 
@@ -52,7 +36,7 @@ litres per day = facility MW x 1000 x 24 x utilisation / PUE x WUE
 
 ## Sourced power figures (data/dc_power.csv)
 
-Checked 27 Nov 2026 by fetching each page and finding the number in its text. 25 of 104 sites have a figure. All others use the footprint estimate and are marked as such.
+Checked 27 Nov 2026 by fetching each page and finding the number in its text. 25 of 104 sites have a figure. The other 79 have no public figure and are shown as dashed grey circles.
 
 | Group | Sites | What the page says | Label on page |
 |---|---|---|---|
@@ -67,7 +51,7 @@ Checked 27 Nov 2026 by fetching each page and finding the number in its text. 25
 | Inflect (third-party) | Verizon UK5 (2.4) | "power capacity of 2.4 MW" | Unlabelled, third-party |
 | Epoch AI (third-party estimate) | Google Waltham Cross (88) | "88 MW of IT power", based on satellite imagery and a cooling equipment power model | IT power, an estimate by Epoch, not by Google |
 
-Treatment in the formula: IT-load figures skip the PUE step. Unlabelled and facility figures are divided by PUE.
+The basis (IT load or facility power) is shown on each site card. No conversion is applied between them.
 
 ### Removed because not verified
 Equinix LD4, LD8, LD9, LD10; Digital Realty LHR19, LHR20, LHR26, LHR27; Ark Meridian Park; Virtus London 8; IP House; Elasticity Slough; Tata Stratford. Reason: source pages blocked the fetcher (HTTP 403/404/429) or did not contain the number. IP House's site shows only component ratings (2x 980kVA generators, 4x 500kVA UPS), no site total.

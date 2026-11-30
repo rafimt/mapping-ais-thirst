@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import MapView from "./MapView.jsx";
 import { LAYERS } from "./layers.js";
-import { SCENARIOS, estimateSite, fmtLitres, PERSON_L_DAY } from "./estimate.js";
 import { listNotes, addNote, deleteNote, adminLogin, adminLogout, onAdminChange, exportCsv, exportGeoJson, SHARED } from "./notes.js";
 
 const GROUPS = ["Data centres", "Water", "People", "Governance"];
@@ -10,26 +9,23 @@ function Swatch({ l }) {
   return <span className={"sw " + (l.kind === "line" ? "ln" : l.kind === "fill" ? "sq" : "")} style={{ background: l.color }} />;
 }
 
-function Detail({ site, scenario, onClose }) {
-  const e = estimateSite(site);
-  const max = e.high || 1;
-  const sourced = site.mw_sourced != null;
+function Detail({ site, onClose }) {
+  const hasMw = site.mw_sourced != null;
   return (
     <div className="card detail">
       <button className="x" onClick={onClose} aria-label="Close">×</button>
       <h3>{site.name}</h3>
       <p className="mut">{site.operator || "Operator unknown"}{site.postcode ? " · " + site.postcode : ""}</p>
-      <div className="est-head"><span className="est-tag">ESTIMATE</span> water use, {SCENARIOS[scenario].label.toLowerCase()} case</div>
-      <div className="big">{fmtLitres(e[scenario])}</div>
-      <div className="mut">equal to the home water use of about {Math.round(e[scenario] / PERSON_L_DAY).toLocaleString()} people (136.5 L/person/day, England 2024-25)</div>
-      {["low", "central", "high"].map((k) => (
-        <div key={k} className={"bar" + (k === scenario ? " cur" : "")}>
-          <span>{SCENARIOS[k].label}</span><i style={{ width: Math.max(2, (e[k] / max) * 100) + "%" }} /><b>{fmtLitres(e[k])}</b>
-        </div>))}
+      {hasMw ? (
+        <>
+          <div className="big">{site.mw_sourced} MW</div>
+          <div className="mut">{site.mw_basis === "it" ? "IT load" : "Facility power"} · {site.mw_conf}</div>
+          <p className="sm"><a href={site.mw_url} target="_blank" rel="noreferrer">Source of the MW figure</a></p>
+        </>
+      ) : <p><b>No public power figure found for this site.</b></p>}
       <dl>
-        <dt>Power</dt><dd>{sourced ? <>{site.mw_sourced} MW {site.mw_basis === "it" ? "IT load" : "facility"}, <b>{site.mw_conf}</b>. <a href={site.mw_url} target="_blank" rel="noreferrer">Source</a></> : `Not published. Derived from ${Number(site.footprint_m2).toLocaleString()} m² footprint`}</dd>
         <dt>Buildings</dt><dd>{site.buildings}</dd>
-        <dt>Cooling</dt><dd>Unknown. Range covers waterless to evaporative.</dd>
+        <dt>Water use</dt><dd>Not calculated. Water use, cooling type, utilisation and PUE are not public for this site.</dd>
       </dl>
     </div>
   );
@@ -102,7 +98,6 @@ function Admin({ notes, onDelete }) {
 
 export default function App() {
   const [visible, setVisible] = useState(() => Object.fromEntries(LAYERS.map((l) => [l.id, l.on])));
-  const [scenario, setScenario] = useState("central");
   const [selected, setSelected] = useState(null);
   const [notes, setNotes] = useState([]);
   const [addMode, setAddMode] = useState(false);
@@ -128,15 +123,12 @@ export default function App() {
         </header>
         <div className="scroll">
           <section>
-            <h2>Water estimate scenario</h2>
-            <div className="seg">{Object.entries(SCENARIOS).map(([k, s]) =>
-              <button key={k} className={k === scenario ? "on" : ""} onClick={() => setScenario(k)}>{s.label}</button>)}</div>
-            <p className="mut sm">Circle area = estimated litres per day. Operators rarely publish site water use, so every figure is an <b>estimate</b>. Solid outline: power from a cited source. Dashed outline: power guessed from building footprint.</p>
-            <details className="how">
-              <summary>How are these estimated?</summary>
-              <p>Litres per day = power (MW) x 24 h x utilisation / PUE x WUE. Power is a cited figure where one exists, otherwise a guess from building footprint. WUE (litres per kWh of IT power) is 0.1, 0.36 or 1.8 for Low, Central, High. Only 0.36 (US average, Lawrence Berkeley National Laboratory 2024) is read from a source; the others and the utilisation, PUE and footprint values are assumptions. Nothing here is measured.</p>
-              <p>Full note: <code>docs/ESTIMATES_NOTE.md</code> in the project repository.</p>
-            </details>
+            <h2>Data centre power</h2>
+            <p className="mut sm">Circle area is proportional to the published power (MW). No water volumes are calculated: operators do not publish water use, cooling type, utilisation or PUE for these sites.</p>
+            <ul className="legend plain">
+              <li><i className="dot red" />Solid circle: MW from a cited source (click for the source)</li>
+              <li><i className="dot hollow" />Dashed grey circle: no public MW figure found</li>
+            </ul>
           </section>
           {GROUPS.map((g) => (
             <section key={g}>
@@ -165,9 +157,9 @@ export default function App() {
         </div>
       </aside>
       <main>
-        <MapView visible={visible} scenario={scenario} onSelect={setSelected} selected={selected} notes={notes}
+        <MapView visible={visible} onSelect={setSelected} selected={selected} notes={notes}
           addMode={addMode} onPick={(ll) => { setDraft(ll); setAddMode(false); }} />
-        {selected && <Detail site={selected} scenario={scenario} onClose={() => setSelected(null)} />}
+        {selected && <Detail site={selected} onClose={() => setSelected(null)} />}
       </main>
     </div>
   );

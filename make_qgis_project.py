@@ -24,7 +24,7 @@ LAYERS = [
     ("rivers",       "Rivers",                     "line",  {"line_color": "#38bdf8", "line_width": "0.5"}),
     ("water_works",  "Water and wastewater works", "point", {"color": "#0369a1", "size": "2.4", "outline_color": "#ffffff"}),
     ("water_supply", "Pumping stations, towers",   "point", {"color": "#7c3aed", "size": "1.8", "outline_color": "#ffffff"}),
-    ("data_centres", "Data centres",               "point", {"color": "225,29,72,160", "size": "3.5", "outline_color": "#ffffff"}),
+    ("data_centres", "Data centres (published power, MW)",               "point", {"color": "225,29,72,160", "size": "3.5", "outline_color": "#ffffff"}),
 ]
 SYMBOL = {"fill": QgsFillSymbol, "line": QgsLineSymbol, "point": QgsMarkerSymbol}
 
