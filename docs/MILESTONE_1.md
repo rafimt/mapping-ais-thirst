@@ -1,6 +1,6 @@
 # Milestone 1: status against the contract
 
-Mapping AI's Thirst, London to Slough corridor. Prepared 30 Nov 2026 for the 2 Dec deadline. This is a draft for review.
+Mapping AI's Thirst, London to Slough corridor. Prepared 30 Nov 2026, updated 1 Dec 2026, for the 2 Dec deadline. This is a draft for review.
 
 Status key: **Done**, **Partly**, **Not yet**. Evidence points to files in this repository.
 
@@ -9,9 +9,9 @@ Status key: **Done**, **Partly**, **Not yet**. Evidence points to files in this 
 | 1 | Open spatial data sourced, clipped to the corridor and cleaned | **Done, with one flag** | See section 1. The regulatory boundary layer has no licence stated by its publisher. |
 | 2 | List of sources with licence and attribution for each dataset | **Done** | `docs/SOURCES.csv`. One row per dataset, with licence and attribution. The same attributions are shown in the map footer. |
 | 3 | Short note on which figures are estimates, and how | **Done** | `docs/ESTIMATES_NOTE.md`. No figure is estimated: the map shows only published MW with sources, and does not calculate water use. Evidence: `docs/water_estimation.md`. |
-| 4 | Working Leaflet web map, live link, a toggle per layer, own colour per layer | **Partly** | The map works locally (`web/`, React and Leaflet). Every layer has its own toggle and colour (`web/src/layers.js`). **No live link yet**: it needs the GitHub repository and GitHub Pages (workflow ready in `.github/workflows/pages.yml`). |
+| 4 | Working Leaflet web map, live link, a toggle per layer, own colour per layer | **Done** | Live: https://rafimt.github.io/mapping-ais-thirst/ (React and Leaflet, `web/`, deployed by `.github/workflows/pages.yml`). Every layer has its own toggle and colour (`web/src/layers.js`). |
 | 5 | Water demand shown at each data centre, estimates clearly marked | **Partly, by design** | Circle area is proportional to the published power (MW), as a visible indicator of scale. No litres are calculated, because water use, cooling type, utilisation and PUE are not public. 25 of 104 sites have a cited MW; the rest are dashed grey circles. |
-| 6 | GitHub repository, owned by or shared with the client | **Not yet** | A local git repository exists with nothing committed. It must be created on GitHub, shared with the client, and pushed. |
+| 6 | GitHub repository, owned by or shared with the client | **Partly** | Public repository: https://github.com/rafimt/mapping-ais-thirst. Sharing it with the client is to be confirmed. |
 | 7 | Loom recordings by 2 Dec: sourcing data, cleaning in QGIS, building and styling the web layers | **Not yet** | None recorded. Topics and steps for each are in `docs/LOOM_GUIDE.md`. |
 
 ## 1. Data layers
@@ -45,7 +45,6 @@ No figure on the map is estimated. Power (MW) is shown only where a public sourc
 
 ## 4. To finish before 2 Dec
 1. Ask the Environment Agency to confirm reuse of the Water Resource Zones (no licence stated).
-2. Create the GitHub repository, share it with the client, and push.
-3. Enable GitHub Pages and send the live link.
-4. Record the three Looms (`docs/LOOM_GUIDE.md`).
-5. Tell the client plainly: 79 of 104 sites have no public MW figure, and no litres of water use are shown because the inputs are not public.
+2. Share the repository and the live link with the client.
+3. Record the three Looms (`docs/LOOM_GUIDE.md`).
+4. Tell the client plainly: 79 of 104 sites have no public MW figure, and no litres of water use are shown because the inputs are not public.

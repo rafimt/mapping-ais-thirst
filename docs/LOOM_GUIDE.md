@@ -21,20 +21,20 @@ Goal: show where every layer comes from and why you trust it.
 3. **OpenStreetMap through Overpass (8 min).** Open `fetch_data.py` and `fetch_more.py`. Show the study box `51.35,-0.75,51.70,0.10` (south, west, north, east). Show one query, for example `telecom=data_center`, and explain tags. Run it or show the saved `.geojson`. Mention that Overpass servers go down, and what you did (tiles, cache, another mirror).
 4. **Environment Agency catchments (4 min).** Show the dataset page on environment.data.gov.uk, the licence line and attribution statement, and the downloaded zip (British National Grid, EPSG:27700).
 5. **ONS boundaries (3 min).** Show the ONS Open Geography portal and the Local Authority Districts December 2024 layer.
-6. **Data centre power (4 min).** Open `data/dc_power.csv`. Show one row, open its source URL and find the number on the page. Explain why only 25 of 104 sites have a figure and why the rest are marked as estimates.
-7. **Wrap up (1 min).** Water-company boundaries: say what you found (see below).
+6. **Data centre power (4 min).** Open `data/dc_power.csv`. Show one row, open its source URL and find the number on the page. Explain why only 25 of 104 sites have a figure and why the rest are shown as having no public MW figure.
+7. **Wrap up (1 min).** Water-company boundaries: explain the added layer and its licence flag (see below).
 
 ## 2. Cleaning in QGIS (about 30 min) — milestone 1
 Project file: `qgis/mapping_ais_thirst.qgz` (rebuild with `make_qgis_project.py`).
 The cleaning in this repo was scripted in Python (`build_web_data.py`). Show it in QGIS too, so Faith sees the same steps with a visual tool. Say clearly which parts are script and which you are doing by hand.
 
-1. **Open the project (3 min).** Open the `.qgz`. Point out the 8 layers and the project CRS (EPSG:4326).
+1. **Open the project (3 min).** Open the `.qgz`. Point out the 9 layers and the project CRS (EPSG:4326).
 2. **Check CRS (4 min).** Add the original EA zip. Open Layer Properties > Information. Show it is EPSG:27700. Reproject: Vector > Data Management Tools > Reproject Layer to EPSG:4326.
 3. **Clip to the corridor (5 min).** Draw or enter the study box. Run Vector > Geoprocessing Tools > Clip. Compare feature counts and extents before and after. This is what `build_web_data.py` does with `clip(CORRIDOR)`.
 4. **Check geometry validity (4 min).** Vector > Geometry Tools > Check Validity on catchments and residential. Explain what an invalid polygon is and what you would do (Fix Geometries).
 5. **Clean the data centres (6 min).** Open the OpenStreetMap data centre layer: 119 building outlines. Show duplicates and unnamed buildings. Explain grouping by name into 104 sites, and the "CryrusOne" typo fix. Open the attribute table of the cleaned layer.
 6. **Simplify and size (3 min).** Show Simplify on residential and how file size drops. Explain why the web map needs small files.
-7. **Style (3 min).** Open one layer's Symbology. Show that the colours match the web map. Say that data centre size by water use is done in the web app, not in QGIS.
+7. **Style (3 min).** Open one layer's Symbology. Show that the colours match the web map. Say that sizing data centre circles by published power (MW) is done in the web app, not in QGIS.
 8. **Wrap up (2 min).** Show the cleaned files in `web/public/data`.
 
 ## 3. Building and styling the web layers (about 40 min) — milestone 1
@@ -46,7 +46,7 @@ Folder: `web/`. Run `npm install` then `npm run dev`.
 4. **Circle size (8 min).** Open `power.js`. Show that circle area is proportional to the published MW and that nothing else is used. Explain why no litres are calculated (the inputs are not public). Run `npm test`.
 5. **Colour logic and legend (5 min).** Why each layer has its own colour, and the greyscaled basemap so layers stand out.
 6. **Attribution (3 min).** Show the footer and say why it is legally required.
-7. **Build and deploy (5 min).** `npm run build`, and the GitHub Pages workflow in `.github/workflows/pages.yml`. Show the live link if it exists.
+7. **Build and deploy (5 min).** `npm run build`, and the GitHub Pages workflow in `.github/workflows/pages.yml`. Show the live link: https://rafimt.github.io/mapping-ais-thirst/
 
 ---
 
@@ -68,4 +68,4 @@ Open `qgis/mapping_ais_thirst.qgz`. Create a Print Layout at A1 or A0, add map, 
 - 25 of 104 data centres have a sourced power figure; the other 79 have none published.
 - No litres of water use are shown: water use, cooling type, utilisation and PUE are not public for these sites.
 - The residential layer comes from OpenStreetMap, over 2 ha, simplified.
-- Water-company boundaries: state their status honestly (added or not yet).
+- Water-company boundaries: added from Environment Agency Water Resource Zones, off by default in the web map. The publisher states "No Licence Provided", and reuse is not yet confirmed. They are planning zones, not necessarily legal supply areas.
