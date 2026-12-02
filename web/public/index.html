@@ -78,7 +78,7 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
 <aside class="nav">
   <div class="brand">MAPPING AI'S THIRST</div><div class="sub">AI data centres and water, London to Slough</div>
   <h4>Search</h4><input id="q" type="search" placeholder="Search a data centre..." aria-label="Search a data centre">
-  <h4>Basemap</h4><div id="bmbts" style="display:flex;gap:6px;margin-bottom:8px"><button class="btn on" data-bm="dark">Dark</button><button class="btn" data-bm="light">Light</button><button class="btn" data-bm="sat">Satellite</button></div>
+  <h4>Basemap</h4><div id="bmbts" style="display:flex;gap:6px;margin-bottom:8px"><button class="btn on" data-bm="dark">Dark</button><button class="btn" data-bm="light">Light</button></div>
   <h4>Layers</h4><label><input type="checkbox" id="b3d" checked>3D buildings</label><p class="hint">Drag layers or categories to reorder. Top of the list draws on top. Keyboard: Alt + up or down arrow.</p><div id="layers"></div>
   <h4>Notes (saved in this browser only)</h4>
   <div><button class="btn" id="addnote" aria-pressed="false">+ Add a note</button>
@@ -197,7 +197,7 @@ function enableDrag(){
 function build(){
   const vs=Object.entries(map.getStyle().sources).find(([k,s])=>s.type==='vector');
   if(vs){const first=null;
-    map.addLayer({id:'bld3d',type:'fill-extrusion',source:vs[0],'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#34435f','fill-extrusion-height':['coalesce',['get','render_height'],['+',20,['%',['id'],60]]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},first&&first.id)}
+    map.addLayer({id:'bld3d',type:'fill-extrusion',source:vs[0],'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#34435f','fill-extrusion-height':['coalesce',['get','render_height'],18],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},first&&first.id)}
   document.getElementById('layers').innerHTML=GROUPS.map(([k,name,c])=>`<div class="grp" draggable="true" id="g-${k}"><div class="group" tabindex="0" style="border-color:${c}">${name}</div></div>`).join('');
   shade(data.catchments);
   LAY.forEach(([n])=>data[n].forEach((f,i)=>f.properties={...f.properties,_i:i}));
@@ -262,7 +262,7 @@ function cell(v){v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.repl
 $('csv').onclick=()=>download('notes.csv','text/csv',['id,created_at,author,lat,lon,text',...notes.map(n=>[n.id,n.created_at,cell(n.author),n.lat,n.lon,cell(n.text)].join(','))].join('\n'));
 $('gj').onclick=()=>download('notes.geojson','application/geo+json',JSON.stringify({type:'FeatureCollection',features:notes.map(({lat,lon,...p})=>({type:'Feature',properties:p,geometry:{type:'Point',coordinates:[lon,lat]}}))}));
 drawNotes();
-const BM_STYLES={dark:'https://tiles.openfreemap.org/styles/dark',light:'https://tiles.openfreemap.org/styles/liberty',sat:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'© Esri'}},layers:[{id:'sat',type:'raster',source:'sat'}]}};
+const BM_STYLES={dark:'https://tiles.openfreemap.org/styles/dark',light:'https://tiles.openfreemap.org/styles/liberty'};
 function setBase(bm){document.querySelectorAll('#bmbts .btn').forEach(b=>b.classList.toggle('on',b.dataset.bm===bm));map.setStyle(BM_STYLES[bm]);map.once('styledata',build)}
 document.getElementById('bmbts').onclick=e=>{const b=e.target.closest('[data-bm]');if(b)setBase(b.dataset.bm)};
 Promise.all([loaded,new Promise(r=>map.once('load',r))]).then(build).catch(e=>{document.getElementById('side').innerHTML=`<div class="box warn">The map data did not load: ${esc(e.message)}</div>`});
