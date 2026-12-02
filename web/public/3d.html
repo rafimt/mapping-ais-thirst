@@ -130,9 +130,10 @@ function show(p,ll){
   document.getElementById('side').innerHTML=`<h3>${esc(p.name)}</h3><span class="pill">${esc(p.operator||'Operator unknown')}</span>
   <dl><dt>Postcode</dt><dd>${esc(p.postcode||'Not listed')}</dd><dt>Buildings</dt><dd>${p.buildings}</dd><dt>Footprint</dt><dd>${(+p.footprint_m2||0).toLocaleString()} m²</dd>
   <dt>Power</dt><dd>${has?`<b>${p.mw_sourced} MW</b> (${p.mw_basis=='it'?'IT load':'facility power'})`:'No public figure found'}</dd>
+  <dt>Water use (est.)</dt><dd>${p.water_lpd!=null?`<b>${(p.water_lpd/1000).toFixed(0)} m³/day</b> — estimate using Equinix 2023 WUE (1.4 L/kWh). Actual not public.`:'No public power figure — cannot estimate.'}</dd>
   <dt>Confidence</dt><dd>${esc(ok(p.mw_conf)||'None')}</dd><dt>Local authority</dt><dd>${esc(la)}</dd><dt>River catchment</dt><dd>${esc(ca)}</dd>
   <dt>Nearest works</dt><dd>${esc(nw||'None')}${nw?` (about ${nd.toFixed(1)} km)`:''}</dd></dl>
-  ${has?`<div class="box ok">${esc(ok(p.mw_source))}<br><a href="${esc(ok(p.mw_url))}" target="_blank" rel="noreferrer">Open the source page</a></div>`:'<div class="box warn">No public power figure, so the circle is small and grey. Water use is not public for this site.</div>'}`}
+  ${has?`<div class="box ok">${esc(ok(p.mw_source))}<br><a href="${esc(ok(p.mw_url))}" target="_blank" rel="noreferrer">Open the source page</a></div>`:'<div class="box warn">No public power figure, so the circle is small and grey. Water use cannot be estimated for this site.</div>'}`}
 function bars(el,rows,fmt){const mx=Math.max(...rows.map(r=>r[1]),1);document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><span title="${esc(r[0])}">${esc(r[0])}</span><i style="width:${r[1]/mx*100}%"></i><span>${fmt(r[1])}</span></div>`).join('')}
 function dash(){
   const bb=map.getBounds(),inv=f=>{const c=pt(f);return bb.contains(c)};
@@ -198,7 +199,7 @@ function build(){
   map.addSource('sat',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'});
   const vs=Object.entries(map.getStyle().sources).find(([k,s])=>s.type==='vector');
   if(vs){const first=null;
-    map.addLayer({id:'bld3d',type:'fill-extrusion',source:vs[0],'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#34435f','fill-extrusion-height':['coalesce',['get','render_height'],9],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},first&&first.id)}
+    map.addLayer({id:'bld3d',type:'fill-extrusion',source:vs[0],'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#34435f','fill-extrusion-height':['coalesce',['get','render_height'],['+',8,['%',['id'],45]]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},first&&first.id)}
   map.addLayer({id:'sat',type:'raster',source:'sat',layout:{visibility:'none'},paint:{'raster-brightness-max':.62,'raster-saturation':-.35,'raster-contrast':.1}},map.getLayer('bld3d')?'bld3d':undefined);
   document.getElementById('layers').innerHTML=GROUPS.map(([k,name,c])=>`<div class="grp" draggable="true" id="g-${k}"><div class="group" tabindex="0" style="border-color:${c}">${name}</div></div>`).join('');
   shade(data.catchments);
