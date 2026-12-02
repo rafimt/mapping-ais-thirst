@@ -47,11 +47,11 @@ for key, g in dc.groupby("key"):
     r = dict(name=g.site.iloc[0], operator=g.operator.iloc[0], postcode=next((x for x in g.get("addr:postcode", []) if isinstance(x, str)), ""),
              osm_ids=";".join(g.osm_id), buildings=len(g), footprint_m2=round(g.fp.sum()), geometry=pt)
     if key in mw:
-        m = mw[key]; r.update(mw_sourced=float(m["mw"]), mw_basis=m["basis"], mw_conf=m["confidence"], mw_source=m["source"], mw_url=m.get("url", ""))
+        m = mw[key]; mw_val = float(m["mw"]); r.update(mw_sourced=mw_val, mw_basis=m["basis"], mw_conf=m["confidence"], mw_source=m["source"], mw_url=m.get("url", ""), water_lpd=round(mw_val * 1000 * 1.4 * 24))
     rows.append(r)
 sites = gpd.GeoDataFrame(rows, crs=4326)
 sites = sites[sites.footprint_m2 > 0]
-save(sites, "data_centres", ["name", "operator", "postcode", "osm_ids", "buildings", "footprint_m2", "mw_sourced", "mw_basis", "mw_conf", "mw_source", "mw_url"])
+save(sites, "data_centres", ["name", "operator", "postcode", "osm_ids", "buildings", "footprint_m2", "mw_sourced", "mw_basis", "mw_conf", "mw_source", "mw_url", "water_lpd"])
 
 # --- other layers ---------------------------------------------------------------------
 save(load("reservoirs").drop_duplicates("osm_id"), "reservoirs", ["name", "osm_id"], simplify=0.00005)

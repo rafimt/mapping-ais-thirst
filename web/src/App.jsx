@@ -126,7 +126,7 @@ export default function App() {
         <div className="scroll">
           <section>
             <h2>Data centre power</h2>
-            <p className="mut sm">Circle area is proportional to the published power (MW). No water volumes are calculated: operators do not publish water use, cooling type, utilisation or PUE for these sites.</p>
+            <p className="mut sm">Circle area is proportional to published power (MW). Estimated daily water use is shown where MW is public, using Equinix 2023 WUE (1.4 L/kWh). Actual consumption not public for any site.</p>
             <ul className="legend plain">
               <li><i className="dot red" />Solid circle: MW from a cited source (click for the source)</li>
               <li><i className="dot hollow" />Dashed grey circle: no public MW figure found</li>
