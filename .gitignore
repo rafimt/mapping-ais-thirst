@@ -8,5 +8,6 @@ data/*.zip
 data/*.bak
 *.bak
 *.pdf
+*.py
 milestone_1/
 milestone_1.zip
