@@ -79,6 +79,9 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
   <div class="brand">MAPPING AI'S THIRST</div><div class="sub">AI data centres and water, London to Slough</div>
   <h4>Search</h4><input id="q" type="search" placeholder="Search a data centre..." aria-label="Search a data centre">
   <h4>Basemap</h4><div id="bmbts" style="display:flex;gap:6px;margin-bottom:8px"><button class="btn on" data-bm="dark">Dark</button><button class="btn" data-bm="light">Light</button></div>
+  <h4>Water estimate (WUE)</h4>
+  <div id="wuebts" style="display:flex;gap:6px;margin-bottom:4px"><button class="btn on" data-wue="1.4">1.4 L/kWh</button><button class="btn" data-wue="0.36">0.36 L/kWh</button></div>
+  <p class="hint" id="wuehint">Operator range — IEA Energy &amp; AI (2025), fn. 5</p>
   <h4>Layers</h4><label><input type="checkbox" id="b3d" checked>3D buildings</label><p class="hint">Drag layers or categories to reorder. Top of the list draws on top. Keyboard: Alt + up or down arrow.</p><div id="layers"></div>
   <h4>Notes (saved in this browser only)</h4>
   <div><button class="btn" id="addnote" aria-pressed="false">+ Add a note</button>
@@ -96,7 +99,7 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
     <div class="card"><h5>How many sites have a sourced MW</h5><div id="donut"></div></div>
     <div class="card"><h5>Sourced MW by operator</h5><div id="ops"></div></div>
   </div>
-  <div class="note"><b>Read this first.</b> The map shows published power (MW). Estimated daily water use is shown where MW is public, using Equinix 2023 WUE (1.4 L/kWh). Actual consumption not public for any site.</div>
+  <div class="note"><b>Read this first.</b> The map shows published power (MW) with a cited source per figure. Estimated daily water use = MW × 1,000 × WUE × 24 h. Switch the WUE factor in the left panel. Actual consumption not public for any site. Source: IEA <i>Energy and AI</i> (2025), fn. 5.</div>
   <p class="foot">© OpenStreetMap contributors, data under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Open Database Licence</a>. © Environment Agency copyright and/or database right 2015. All rights reserved. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024. Water resource zones: Contains Environment Agency information © Environment Agency and/or database rights. Some information used in this dataset is © water companies. No licence is provided by the publisher. Licence: <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">OGL v3.0</a>. Basemap: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Draft for review.</p>
 </main>
 <aside class="side" id="side"><p class="empty">Click any feature on the map to see its details.</p></aside>
@@ -129,15 +132,15 @@ function show(p,ll){
   document.getElementById('side').innerHTML=`<h3>${esc(p.name)}</h3><span class="pill">${esc(p.operator||'Operator unknown')}</span>
   <dl><dt>Postcode</dt><dd>${esc(p.postcode||'Not listed')}</dd><dt>Buildings</dt><dd>${p.buildings}</dd><dt>Footprint</dt><dd>${(+p.footprint_m2||0).toLocaleString()} m²</dd>
   <dt>Power</dt><dd>${has?`<b>${p.mw_sourced} MW</b> (${p.mw_basis=='it'?'IT load':'facility power'})`:'No public figure found'}</dd>
-  <dt>Water use (est.)</dt><dd>${p.water_lpd!=null?`<b>${(p.water_lpd/1000).toFixed(0)} m³/day</b> — estimate using Equinix 2023 WUE (1.4 L/kWh). Actual not public.`:'No public power figure — cannot estimate.'}</dd>
+  <dt>Water use (est.)</dt><dd>${has?`<b>${(+p.mw_sourced*1000*WUE*24/1000).toFixed(0)} m³/day</b> — WUE ${WUE} L/kWh (IEA 2025, fn. 5). Actual not public.`:'No public power figure — cannot estimate.'}</dd>
   <dt>Confidence</dt><dd>${esc(ok(p.mw_conf)||'None')}</dd><dt>Local authority</dt><dd>${esc(la)}</dd><dt>River catchment</dt><dd>${esc(ca)}</dd>
   <dt>Nearest works</dt><dd>${esc(nw||'None')}${nw?` (about ${nd.toFixed(1)} km)`:''}</dd></dl>
   ${has?`<div class="box ok">${esc(ok(p.mw_source))}<br><a href="${esc(ok(p.mw_url))}" target="_blank" rel="noreferrer">Open the source page</a></div>`:'<div class="box warn">No public power figure, so the circle is small and grey. Water use cannot be estimated for this site.</div>'}`}
 function bars(el,rows,fmt){const mx=Math.max(...rows.map(r=>r[1]),1);document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><span title="${esc(r[0])}">${esc(r[0])}</span><i style="width:${r[1]/mx*100}%"></i><span>${fmt(r[1])}</span></div>`).join('')}
 function dash(){
   const bb=map.getBounds(),inv=f=>{const c=pt(f);return bb.contains(c)};
-  const dc=data.data_centres.filter(inv),s=dc.filter(f=>f.properties.mw_sourced!=null),w=dc.filter(f=>f.properties.water_lpd!=null),totW=w.reduce((a,f)=>a+f.properties.water_lpd,0);
-  document.getElementById('kpis').innerHTML=[['Data centres in view',dc.length,'from OpenStreetMap'],['With a sourced MW',s.length,(dc.length?s.length/dc.length*100|0:0)+'% of sites in view'],['Est. water use',(totW/1000).toFixed(0)+' m³/day',w.length+' sites with published MW'],['Water works and reservoirs',data.water_works.filter(inv).length+data.reservoirs.filter(inv).length,'water and wastewater works plus reservoirs in view']].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+  const dc=data.data_centres.filter(inv),s=dc.filter(f=>f.properties.mw_sourced!=null),totW=s.reduce((a,f)=>a+(+f.properties.mw_sourced*1000*WUE*24),0);
+  document.getElementById('kpis').innerHTML=[['Data centres in view',dc.length,'from OpenStreetMap'],['With a sourced MW',s.length,(dc.length?s.length/dc.length*100|0:0)+'% of sites in view'],['Est. water use',(totW/1000).toFixed(0)+' m³/day',s.length+' sites · WUE '+WUE+' L/kWh'],['Water works and reservoirs',data.water_works.filter(inv).length+data.reservoirs.filter(inv).length,'water and wastewater works plus reservoirs in view']].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
   bars('top',[...s].sort((a,b)=>b.properties.mw_sourced-a.properties.mw_sourced).slice(0,8).map(f=>[f.properties.name,f.properties.mw_sourced]),v=>v);
   const o={};s.forEach(f=>{const k=(f.properties.operator||'Operator not listed').replace(/virtus/i,'Virtus');o[k]=(o[k]||0)+f.properties.mw_sourced});
   bars('ops',Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,8),v=>v.toFixed(0));
@@ -265,6 +268,10 @@ drawNotes();
 const BM_STYLES={dark:'https://tiles.openfreemap.org/styles/dark',light:'https://tiles.openfreemap.org/styles/liberty'};
 function setBase(bm){document.querySelectorAll('#bmbts .btn').forEach(b=>b.classList.toggle('on',b.dataset.bm===bm));map.setStyle(BM_STYLES[bm]);map.once('styledata',build)}
 document.getElementById('bmbts').onclick=e=>{const b=e.target.closest('[data-bm]');if(b)setBase(b.dataset.bm)};
+let WUE=1.4;
+const WUE_HINTS={'1.4':'Operator range — IEA Energy & AI (2025), fn. 5','0.36':'US avg 2023 — LBNL / Shehabi et al. 2024, via IEA (2025)'};
+function setWUE(v){WUE=+v;document.querySelectorAll('#wuebts .btn').forEach(b=>b.classList.toggle('on',b.dataset.wue===v));document.getElementById('wuehint').textContent=WUE_HINTS[v]||'';if(data.data_centres)dash()}
+document.getElementById('wuebts').onclick=e=>{const b=e.target.closest('[data-wue]');if(b)setWUE(b.dataset.wue)};
 Promise.all([loaded,new Promise(r=>map.once('load',r))]).then(build).catch(e=>{document.getElementById('side').innerHTML=`<div class="box warn">The map data did not load: ${esc(e.message)}</div>`});
 [['tleft','noleft','left','‹','›'],['tright','noright','right','›','‹']].forEach(([id,cls,side,hide,open])=>{
   const b=document.getElementById(id);b.onclick=()=>{const off=document.body.classList.toggle(cls);b.textContent=off?open:hide;b.setAttribute('aria-expanded',!off);b.setAttribute('aria-label',(off?'Show ':'Hide ')+side+' sidebar')}});
