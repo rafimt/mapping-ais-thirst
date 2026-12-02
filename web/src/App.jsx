@@ -25,7 +25,9 @@ function Detail({ site, onClose }) {
       ) : <p><b>No public power figure found for this site.</b></p>}
       <dl>
         <dt>Buildings</dt><dd>{site.buildings}</dd>
-        <dt>Water use</dt><dd>Not calculated. Water use, cooling type, utilisation and PUE are not public for this site.</dd>
+        <dt>Water use (est.)</dt><dd>{site.water_lpd != null
+          ? <>{(site.water_lpd / 1000).toFixed(0)} m³/day — estimate based on Equinix 2023 WUE (1.4 L/kWh). Actual figure not public.</>
+          : "No public power figure — cannot estimate."}</dd>
       </dl>
     </div>
   );
