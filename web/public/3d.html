@@ -135,8 +135,8 @@ function show(p,ll){
 function bars(el,rows,fmt){const mx=Math.max(...rows.map(r=>r[1]),1);document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><span title="${esc(r[0])}">${esc(r[0])}</span><i style="width:${r[1]/mx*100}%"></i><span>${fmt(r[1])}</span></div>`).join('')}
 function dash(){
   const bb=map.getBounds(),inv=f=>{const c=pt(f);return bb.contains(c)};
-  const dc=data.data_centres.filter(inv),s=dc.filter(f=>f.properties.mw_sourced!=null),tot=s.reduce((a,f)=>a+f.properties.mw_sourced,0);
-  document.getElementById('kpis').innerHTML=[['Data centres in view',dc.length,'from OpenStreetMap'],['With a sourced MW',s.length,(dc.length?s.length/dc.length*100|0:0)+'% of sites in view'],['Sourced power',tot.toFixed(0)+' MW','sourced sites in view only'],['Water works and reservoirs',data.water_works.filter(inv).length+data.reservoirs.filter(inv).length,'water and wastewater works plus reservoirs in view']].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+  const dc=data.data_centres.filter(inv),s=dc.filter(f=>f.properties.mw_sourced!=null),w=dc.filter(f=>f.properties.water_lpd!=null),totW=w.reduce((a,f)=>a+f.properties.water_lpd,0);
+  document.getElementById('kpis').innerHTML=[['Data centres in view',dc.length,'from OpenStreetMap'],['With a sourced MW',s.length,(dc.length?s.length/dc.length*100|0:0)+'% of sites in view'],['Est. water use',(totW/1000).toFixed(0)+' m³/day',w.length+' sites with published MW'],['Water works and reservoirs',data.water_works.filter(inv).length+data.reservoirs.filter(inv).length,'water and wastewater works plus reservoirs in view']].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
   bars('top',[...s].sort((a,b)=>b.properties.mw_sourced-a.properties.mw_sourced).slice(0,8).map(f=>[f.properties.name,f.properties.mw_sourced]),v=>v);
   const o={};s.forEach(f=>{const k=(f.properties.operator||'Operator not listed').replace(/virtus/i,'Virtus');o[k]=(o[k]||0)+f.properties.mw_sourced});
   bars('ops',Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,8),v=>v.toFixed(0));
@@ -196,7 +196,7 @@ function enableDrag(){
 function build(){
   const vs=Object.entries(map.getStyle().sources).find(([k,s])=>s.type==='vector');
   if(vs){const first=null;
-    map.addLayer({id:'bld3d',type:'fill-extrusion',source:vs[0],'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#34435f','fill-extrusion-height':['coalesce',['get','render_height'],['+',8,['%',['id'],45]]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},first&&first.id)}
+    map.addLayer({id:'bld3d',type:'fill-extrusion',source:vs[0],'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#34435f','fill-extrusion-height':['coalesce',['get','render_height'],['+',20,['%',['id'],60]]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},first&&first.id)}
   document.getElementById('layers').innerHTML=GROUPS.map(([k,name,c])=>`<div class="grp" draggable="true" id="g-${k}"><div class="group" tabindex="0" style="border-color:${c}">${name}</div></div>`).join('');
   shade(data.catchments);
   LAY.forEach(([n])=>data[n].forEach((f,i)=>f.properties={...f.properties,_i:i}));
@@ -233,7 +233,6 @@ function build(){
     const hits=featuresAt(e.point);if(hits.length){pop.remove();select(hits,0,e.lngLat)}else closeInfo()});
   let frame=0;map.on('mousemove',e=>{if(frame||adding)return;frame=requestAnimationFrame(()=>{frame=0;if(!adding)map.getCanvas().style.cursor=featuresAt(e.point).length?'pointer':''})});
   dash();map.on('moveend',dash);
-  setBase();
   const f0=data.data_centres.find(f=>f.properties.name=='VIRTUS London 4');if(f0){const c=pt(f0);show(f0.properties,{lng:c[0],lat:c[1]})}
 }
 // shortcut: browser-only storage; connect Supabase (docs/schema.sql) before notes must be shared between viewers
