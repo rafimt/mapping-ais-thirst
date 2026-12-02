@@ -3,7 +3,6 @@
 Interactive map of AI data centres, water and governance, London to Slough. React + Leaflet (Vite).
 
 **Live map:** https://rafimt.github.io/mapping-ais-thirst/
-**3D map:** https://rafimt.github.io/mapping-ais-thirst/3d.html
 
 ## Run it
 ```
