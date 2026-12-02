@@ -5,7 +5,7 @@ Needs: pip install geopandas
 Data centres: OSM has one polygon per building; this groups buildings into one
 site per name, adds footprint_m2, and joins sourced MW from data/dc_power.csv
 (columns: name, mw, basis[facility|it], confidence, source, url).
-Water estimate: mw × 1000 kW × 1.4 L/kWh × 24 h = litres/day (Equinix 2023 WUE).
+Water estimate: mw × 1000 kW × WUE × 24 h = litres/day. Default WUE 1.4 L/kWh (operator range, IEA Energy and AI 2025 fn. 5). Map recalculates dynamically; water_lpd stored here at 1.4 as a reference value only.
 """
 import csv, json, os, re
 import geopandas as gpd
@@ -94,7 +94,7 @@ for key, g in dc.groupby("key"):
             mw_conf=m["confidence"],
             mw_source=m["source"],
             mw_url=m.get("url", ""),
-            water_lpd=round(mw_val * 1000 * 1.4 * 24),  # Equinix 2023 WUE: 1.4 L/kWh
+            water_lpd=round(mw_val * 1000 * 1.4 * 24),  # reference value at 1.4 L/kWh (IEA 2025 fn. 5); map uses dynamic WUE
         )
     rows.append(r)
 
