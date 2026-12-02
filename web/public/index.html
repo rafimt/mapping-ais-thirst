@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapping AI's Thirst</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<style>
+:root{color-scheme:dark;--navy:#0a111e;--navy2:#16243c;--blue:#38bdf8;--line:#1f2c44;--bg:#060b14;--panel:#0e1727;--ink:#eef3fb;--mut:#9fb0c9;--red:#ff3d6e;--amber:#f59e0b;--green:#10b981}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:grid;grid-template-columns:230px 1fr 320px;overflow:hidden}
+aside.nav{background:var(--navy);color:#cfd9ea;padding:18px 14px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.brand{color:#fff;font-size:20px;font-weight:700;letter-spacing:.5px;line-height:1.15}.sub{font-size:12px;color:#8fa1bd;margin:6px 0 16px}
+.nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:#cfd9ea;text-decoration:none;cursor:pointer}
+.nav a.on,.nav a:hover{background:var(--navy2);color:#fff}
+.nav h4{margin:16px 0 6px;color:#fff;font-size:13px}
+.nav label{display:flex;gap:8px;align-items:center;padding:4px 2px;font-size:13px;cursor:pointer}
+.nav input[type=search]{width:100%;padding:8px;border-radius:8px;border:1px solid #2c3e5a;background:transparent;color:#fff}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+main{display:flex;flex-direction:column;min-width:0;overflow:auto}
+#mapwrap{position:relative;height:56vh;min-height:320px;flex:none}#map{position:absolute;inset:0}
+.tabs{position:absolute;z-index:500;top:12px;left:12px;display:flex;gap:6px}
+.tabs button{border:0;border-radius:20px;padding:8px 14px;background:rgba(15,27,45,.75);color:#fff;cursor:pointer;font-size:13px}.tabs button.on{background:#fff;color:var(--ink);font-weight:600}
+.legend{position:absolute;z-index:500;right:12px;top:12px;background:rgba(15,27,45,.82);color:#fff;border-radius:10px;padding:10px 12px;font-size:12px}
+.legend div{display:flex;gap:8px;align-items:center;margin:3px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{color:var(--mut)}.kpi b{display:block;font-size:26px;margin:4px 0 2px}.kpi span{font-size:12px;color:var(--mut)}
+.charts{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:10px;padding:0 10px 10px}
+.charts h5{margin:0 0 8px;font-size:13px}
+.bar{display:grid;grid-template-columns:120px 1fr 44px;gap:6px;align-items:center;font-size:12px;margin:5px 0}
+.bar i{display:block;height:11px;border-radius:3px;background:var(--blue)}.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{margin:0 10px 12px;background:#fff7e6;border:1px solid #f4d9a0;border-radius:12px;padding:10px 12px;font-size:12.5px}
+aside.side{background:#fff;border-left:1px solid var(--line);padding:16px;overflow:auto}
+.side h3{margin:0 0 4px;font-size:19px}.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:12px;background:#e8efff;color:var(--blue)}
+.side dl{display:grid;grid-template-columns:110px 1fr;gap:6px 8px;font-size:13px;margin:12px 0}.side dt{color:var(--mut)}.side dd{margin:0}
+.box{border-radius:10px;padding:10px;font-size:12.5px;margin:10px 0}.warn{background:#fdecef;color:#7a1630}.ok{background:#eef4ff}
+.legend [hidden]{display:none!important}
+.legend #wrzleg{display:block;margin-top:8px}
+.side a{color:var(--blue)}
+.empty{color:var(--mut)}
+.foot{margin:0 10px 12px;font-size:11px;color:var(--mut)}
+@media(max-width:1000px){body{grid-template-columns:1fr;overflow:auto;height:auto}aside.nav{max-height:45vh}.charts,.kpis{grid-template-columns:1fr 1fr}}
+aside.nav{border-right:1px solid var(--line)}
+.card,aside.side{background:var(--panel)}
+.kpi b{color:#fff}
+.pill{background:#12304a;color:#7dd3fc}
+.ok{background:#111f36;border:1px solid var(--line)}.warn{background:#331421;color:#ffc2d1;border:1px solid #6b2540}
+.note{background:#231b0b;border-color:#5c4714;color:#f6e2ad}
+.side a,.foot a{color:#7dd3fc}
+.legend,.tabs button{background:rgba(10,17,30,.88);border:1px solid var(--line)}
+.legend{box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.tabs button.on{background:#38bdf8;border-color:#38bdf8;color:#04111d}
+.maplibregl-ctrl-group{background:#dbe4f0}
+.maplibregl-popup-content{background:#0e1727;color:#eef3fb;border:1px solid var(--line)}
+.maplibregl-popup-tip{border-top-color:#0e1727!important;border-bottom-color:#0e1727!important}
+:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.group{margin:12px 0 2px;padding-left:8px;border-left:3px solid;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#fff}
+.subs{margin:0 0 4px 24px;font-size:12px;color:var(--mut)}.subs div{display:flex;gap:7px;align-items:center;padding:2px 0}.subs .sw{width:9px;height:9px;border-radius:50%;flex:none}
+.btn{background:var(--navy2);color:#fff;border:1px solid #2c3e5a;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;font-size:13px}
+.btn.on{background:#facc15;border-color:#facc15;color:#1a1400}.btn:disabled{opacity:.45;cursor:default}
+.row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#notelist{list-style:none;margin:8px 0 0;padding:0;font-size:12px}#notelist li{border:1px solid var(--line);border-radius:8px;padding:7px 8px;margin-bottom:5px;overflow-wrap:anywhere}
+#notelist button{background:none;border:0;padding:0;margin:4px 10px 0 0;color:#7dd3fc;cursor:pointer;font-size:12px}
+.notemark{width:18px;height:18px;border-radius:50% 50% 50% 0;rotate:-45deg;background:#facc15;border:2px solid #060b14;cursor:pointer;padding:0}
+.noteform{display:flex;flex-direction:column;gap:6px;width:210px}.noteform input,.noteform textarea{background:#060b14;color:#eef3fb;border:1px solid #2c3e5a;border-radius:6px;padding:6px;font:inherit;font-size:13px}
+.item,.grp{cursor:grab}.item.drag,.grp.drag{opacity:.4}.item label::after{content:"\2630";margin-left:auto;color:#6b7d99;font-size:11px}
+.hint{font-size:11px;color:var(--mut)}
+.also{display:block;width:100%;text-align:left;margin:4px 0}
+.info{font-size:12.5px;line-height:1.45;max-width:230px;overflow-wrap:anywhere}.info b{display:block;font-size:13.5px;padding-right:14px}.info small{display:block;color:var(--mut);margin-bottom:4px}
+body{transition:grid-template-columns .2s}
+body.noleft{grid-template-columns:0 1fr 320px}body.noright{grid-template-columns:230px 1fr 0}body.noleft.noright{grid-template-columns:0 1fr 0}
+body.noleft aside.nav,body.noright aside.side{visibility:hidden;padding-left:0;padding-right:0;border:0;overflow:hidden}
+aside.nav{grid-column:1}main{grid-column:2}aside.side{grid-column:3}
+.edge{position:fixed;top:50%;transform:translateY(-50%);z-index:600;width:22px;height:56px;padding:0;background:#16243c;color:#fff;border:1px solid #38bdf8;cursor:pointer;font-size:18px}
+#tleft{left:230px;border-radius:0 8px 8px 0}#tright{right:320px;border-radius:8px 0 0 8px}
+body.noleft #tleft{left:0}body.noright #tright{right:0}
+@media(max-width:1000px){body,body.noleft,body.noright,body.noleft.noright{grid-template-columns:1fr}aside.nav,main,aside.side{grid-column:1}body.noleft aside.nav,body.noright aside.side{display:none}#tleft,#tright{top:auto;bottom:8px;transform:none}#tleft,body.noleft #tleft{left:0}#tright,body.noright #tright{right:0}}
+</style></head><body>
+<button class="edge" id="tleft" aria-expanded="true" aria-label="Hide left sidebar">&#8249;</button>
+<button class="edge" id="tright" aria-expanded="true" aria-label="Hide right sidebar">&#8250;</button>
+<aside class="nav">
+  <div class="brand">MAPPING AI'S THIRST</div><div class="sub">AI data centres and water, London to Slough</div>
+  <h4>Search</h4><input id="q" type="search" placeholder="Search a data centre..." aria-label="Search a data centre">
+  <h4>Layers</h4><label><input type="checkbox" id="b3d" checked>3D buildings</label><p class="hint">Drag layers or categories to reorder. Top of the list draws on top. Keyboard: Alt + up or down arrow.</p><div id="layers"></div>
+  <h4>Notes (saved in this browser only)</h4>
+  <div><button class="btn" id="addnote" aria-pressed="false">+ Add a note</button>
+  <div class="row2"><button class="btn" id="csv">Export CSV</button><button class="btn" id="gj">Export GeoJSON</button></div>
+  <ul id="notelist"></ul></div>
+</aside>
+<main>
+  <div id="mapwrap"><div id="map"></div>
+    <div class="tabs" id="tabs"><button class="on" data-t="all">Overview</button><button data-t="power">Power</button><button data-t="water">Water</button><button data-t="gov">Governance</button></div>
+    <div class="legend" style="top:auto;bottom:12px;right:12px"><b>Data centre power</b><div><span class="sw" style="background:var(--red);border-radius:50%"></span>Sourced MW, size by MW</div><div><span class="sw" style="background:#9aa5b5;border-radius:50%"></span>No public MW found</div><div id="wrzleg" hidden></div></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="charts">
+    <div class="card"><h5>Largest sourced power (MW)</h5><div id="top"></div></div>
+    <div class="card"><h5>How many sites have a sourced MW</h5><div id="donut"></div></div>
+    <div class="card"><h5>Sourced MW by operator</h5><div id="ops"></div></div>
+  </div>
+  <div class="note"><b>Read this first.</b> The map shows published power (MW). Estimated daily water use is shown where MW is public, using Equinix 2023 WUE (1.4 L/kWh). Actual consumption not public for any site.</div>
+  <p class="foot">© OpenStreetMap contributors, data under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Open Database Licence</a>. © Environment Agency copyright and/or database right 2015. All rights reserved. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024. Water resource zones: Contains Environment Agency information © Environment Agency and/or database rights. Some information used in this dataset is © water companies. No licence is provided by the publisher. Licence: <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">OGL v3.0</a>. Basemap: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Draft for review.</p>
+</main>
+<aside class="side" id="side"><p class="empty">Click any feature on the map to see its details.</p></aside>
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script>
+const LAY=[['catchments','River catchments','#2dd4bf','gov'],['water_resource_zones','Water resource zones (licence not stated)','#94a3b8','gov'],['boundaries','Local authority boundaries','#c4b5fd','gov'],['residential','Residential areas','#f59e0b','people'],['reservoirs','Reservoirs','#22d3ee','water'],['rivers','Rivers','#4cc9ff','water'],['water_works','Water and wastewater works','#34e28a','water'],['water_supply','Pumping stations, towers','#b79cff','water'],['data_centres','Data centres','#ff3d6e','power']];
+const GROUPS=[['power','Data centres','#ff3d6e'],['water','Water','#4cc9ff'],['people','People','#f59e0b'],['gov','Governance','#c4b5fd']];
+const TYPES={water_works:[['water_works','Water works','#34e28a'],['wastewater_plant','Wastewater plant','#e0a458']],
+  water_supply:[['pumping_station','Pumping station','#b79cff'],['reservoir_covered','Covered reservoir','#60a5fa'],['storage_tank','Storage tank','#f9a8d4'],['water_tower','Water tower','#fde047']]};
+const paintBy=(n,col)=>TYPES[n]?['match',['get','man_made'],...TYPES[n].flatMap(t=>[t[0],t[2]]),col]:col;
+const ON=['catchments','reservoirs','rivers','water_works','data_centres'];
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[-0.625,51.52],zoom:14.2,pitch:60,bearing:-25,maxPitch:80,attributionControl:{compact:true}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+const data={},ZONE={'Thames Water':'#3b82f6','Affinity Water':'#e879f9','SES Water':'#a3e635','South East Water':'#fb923c','Essex and Suffolk Water':'#d6a35c'};
+const loaded=Promise.all(LAY.map(async([n])=>{const r=await fetch(`data/${n}.geojson`);if(!r.ok)throw Error(`${n}: HTTP ${r.status}`);data[n]=(await r.json()).features}));
+const SHADES=['#2dd4bf','#a3e635','#818cf8','#f472b6','#fbbf24','#38bdf8','#fb7185','#c084fc'];
+function bbox(g){const b=[180,90,-180,-90];(function walk(c){if(typeof c[0]=='number'){b[0]=Math.min(b[0],c[0]);b[1]=Math.min(b[1],c[1]);b[2]=Math.max(b[2],c[0]);b[3]=Math.max(b[3],c[1])}else c.forEach(walk)})(g.coordinates);return b}
+function shade(fs){const boxes=fs.map(f=>bbox(f.geometry)),near=(a,b)=>a[0]<=b[2]&&b[0]<=a[2]&&a[1]<=b[3]&&b[1]<=a[3];
+  const used=[];fs.forEach((f,i)=>{const n=SHADES.map((_,k)=>used.filter((u,j)=>u===k&&near(boxes[i],boxes[j])).length);used[i]=n.indexOf(Math.min(...n));f.properties._shade=SHADES[used[i]]})}
+function inRing(p,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>p[1])!=(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}return c}
+function inGeom(p,g){const polys=g.type=='Polygon'?[g.coordinates]:g.type=='MultiPolygon'?g.coordinates:[];return polys.some(pl=>inRing(p,pl[0])&&!pl.slice(1).some(h=>inRing(p,h)))}
+function where(p,name){const f=(data[name]||[]).find(f=>inGeom(p,f.geometry));return f?f.properties.name:'Not found'}
+function pt(f){let c=f.geometry.coordinates;while(Array.isArray(c[0]))c=c[0];return c}
+function km(a,b){const R=6371,r=Math.PI/180,dx=(b[0]-a[0])*r*Math.cos((a[1]+b[1])/2*r),dy=(b[1]-a[1])*r;return R*Math.sqrt(dx*dx+dy*dy)}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function show(p,ll){
+  const has=p.mw_sourced!=null&&p.mw_sourced!=='null',c=[ll.lng,ll.lat];
+  let nw=null,nd=1e9;(data.water_works||[]).forEach(f=>{const d=km(c,pt(f));if(d<nd){nd=d;nw=f.properties.name||'Unnamed works'}});
+  const ca=where(c,'catchments'),la=where(c,'boundaries'),ok=v=>v&&v!=='null'?v:'';
+  document.getElementById('side').innerHTML=`<h3>${esc(p.name)}</h3><span class="pill">${esc(p.operator||'Operator unknown')}</span>
+  <dl><dt>Postcode</dt><dd>${esc(p.postcode||'Not listed')}</dd><dt>Buildings</dt><dd>${p.buildings}</dd><dt>Footprint</dt><dd>${(+p.footprint_m2||0).toLocaleString()} m²</dd>
+  <dt>Power</dt><dd>${has?`<b>${p.mw_sourced} MW</b> (${p.mw_basis=='it'?'IT load':'facility power'})`:'No public figure found'}</dd>
+  <dt>Water use (est.)</dt><dd>${p.water_lpd!=null?`<b>${(p.water_lpd/1000).toFixed(0)} m³/day</b> — estimate using Equinix 2023 WUE (1.4 L/kWh). Actual not public.`:'No public power figure — cannot estimate.'}</dd>
+  <dt>Confidence</dt><dd>${esc(ok(p.mw_conf)||'None')}</dd><dt>Local authority</dt><dd>${esc(la)}</dd><dt>River catchment</dt><dd>${esc(ca)}</dd>
+  <dt>Nearest works</dt><dd>${esc(nw||'None')}${nw?` (about ${nd.toFixed(1)} km)`:''}</dd></dl>
+  ${has?`<div class="box ok">${esc(ok(p.mw_source))}<br><a href="${esc(ok(p.mw_url))}" target="_blank" rel="noreferrer">Open the source page</a></div>`:'<div class="box warn">No public power figure, so the circle is small and grey. Water use cannot be estimated for this site.</div>'}`}
+function bars(el,rows,fmt){const mx=Math.max(...rows.map(r=>r[1]),1);document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><span title="${esc(r[0])}">${esc(r[0])}</span><i style="width:${r[1]/mx*100}%"></i><span>${fmt(r[1])}</span></div>`).join('')}
+function dash(){
+  const bb=map.getBounds(),inv=f=>{const c=pt(f);return bb.contains(c)};
+  const dc=data.data_centres.filter(inv),s=dc.filter(f=>f.properties.mw_sourced!=null),w=dc.filter(f=>f.properties.water_lpd!=null),totW=w.reduce((a,f)=>a+f.properties.water_lpd,0);
+  document.getElementById('kpis').innerHTML=[['Data centres in view',dc.length,'from OpenStreetMap'],['With a sourced MW',s.length,(dc.length?s.length/dc.length*100|0:0)+'% of sites in view'],['Est. water use',(totW/1000).toFixed(0)+' m³/day',w.length+' sites with published MW'],['Water works and reservoirs',data.water_works.filter(inv).length+data.reservoirs.filter(inv).length,'water and wastewater works plus reservoirs in view']].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+  bars('top',[...s].sort((a,b)=>b.properties.mw_sourced-a.properties.mw_sourced).slice(0,8).map(f=>[f.properties.name,f.properties.mw_sourced]),v=>v);
+  const o={};s.forEach(f=>{const k=(f.properties.operator||'Operator not listed').replace(/virtus/i,'Virtus');o[k]=(o[k]||0)+f.properties.mw_sourced});
+  bars('ops',Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,8),v=>v.toFixed(0));
+  const a=dc.length?s.length/dc.length:0,C=2*Math.PI*40;
+  document.getElementById('donut').innerHTML=`<svg viewBox="0 0 120 120" width="150"><circle cx="60" cy="60" r="40" fill="none" stroke="#27364f" stroke-width="16"/><circle cx="60" cy="60" r="40" fill="none" stroke="#ff3d6e" stroke-width="16" stroke-dasharray="${C*a} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#eef3fb">${s.length}</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="#9fb0c9">of ${dc.length} sites</text></svg><div style="font-size:12px"><span class="sw" style="background:#ff3d6e"></span> Sourced MW &nbsp; <span class="sw" style="background:#27364f"></span> No public MW</div>`}
+const ids=n=>[n+'-fill',n+'-glow',n+'-line',n+'-pt'];
+const setVis=(n,v)=>{ids(n).forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',v?'visible':'none'));if(n=='water_resource_zones')document.getElementById('wrzleg').hidden=!v};
+document.getElementById('wrzleg').innerHTML='<b>Water resource zones</b>'+Object.entries(ZONE).map(([k,c])=>`<div><span class="sw" style="background:${c}"></span>${k}</div>`).join('')+'<div>Licence not stated. Planning zones.</div>';
+// topmost first, one entry per feature; a few pixels of tolerance so thin lines are easy to hit
+function featuresAt(p){
+  const layers=LAY.flatMap(l=>ids(l[0])).filter(i=>!i.endsWith('-glow')&&map.getLayer(i)),seen=new Set(),out=[];
+  map.queryRenderedFeatures([[p.x-4,p.y-4],[p.x+4,p.y+4]],{layers}).forEach(f=>{const k=f.source+':'+f.properties._i;if(!seen.has(k)){seen.add(k);out.push([f.source,f.properties._i])}});
+  return out}
+const layerName=n=>LAY.find(l=>l[0]==n)[1];
+const featureName=(n,p)=>p.name||(TYPES[n]&&(TYPES[n].find(t=>t[0]==p.man_made)||[])[1])||p.operator||layerName(n);
+const FIELDS={name:'Name',operator:'Operator',man_made:'Type',company:'Water company',wrz_name:'Zone',rzcode:'Zone code',company_ty:'Company type',code:'Area code',osm_id:'OpenStreetMap ID'};
+function select(hits,k,ll){
+  const [n,i]=hits[k],f=data[n][i],p=f.properties,side=document.getElementById('side');
+  map.getSource('sel').setData({type:'FeatureCollection',features:[f]});
+  popupInfo(n,p,ll);
+  if(n=='data_centres')show(p,ll);
+  else side.innerHTML=`<h3>${esc(featureName(n,p))}</h3><span class="pill">${esc(layerName(n))}</span><dl>${Object.entries(FIELDS).filter(([key])=>p[key]).map(([key,label])=>`<dt>${label}</dt><dd>${esc(key=='man_made'?String(p[key]).replace(/_/g,' '):p[key])}</dd>`).join('')}</dl>`
+    +(n=='water_resource_zones'?'<div class="box warn">Licence not stated by the publisher. Planning zone, not a legal supply area.</div>':'');
+  const others=hits.map((h,j)=>j).filter(j=>j!==k);
+  if(others.length){const h=document.createElement('h4');h.textContent='Also at this point';side.append(h);
+    others.forEach(j=>{const [m,x]=hits[j],b=document.createElement('button');b.className='btn also';b.textContent=featureName(m,data[m][x].properties)+' · '+layerName(m);b.onclick=()=>select(hits,j,ll);side.append(b)})}}
+let info=null;
+function closeInfo(){if(info){info.remove();info=null}}
+function basics(n,p){
+  if(n=='data_centres')return [['Operator',p.operator||'Not listed'],['Power',p.mw_sourced!=null&&p.mw_sourced!=='null'?p.mw_sourced+' MW ('+(p.mw_basis=='it'?'IT load':'facility power')+')':'No public figure found']];
+  const rows=[['Type',p.man_made&&p.man_made.replace(/_/g,' ')],['Operator',p.operator],['Water company',p.company],['Area code',p.code]].filter(r=>r[1]);
+  if(n=='water_resource_zones')rows.push(['Licence','Not stated by the publisher']);
+  return rows}
+function popupInfo(n,p,ll){
+  closeInfo();
+  const title=featureName(n,p),rows=basics(n,p);
+  const html='<div class="info"><b>'+esc(title)+'</b>'+(title==layerName(n)?'':'<small>'+esc(layerName(n))+'</small>')+(rows.length?rows.map(r=>'<div>'+r[0]+': '+esc(r[1])+'</div>').join(''):title==layerName(n)?'<div>No other details in the data.</div>':'')+'</div>';
+  info=new maplibregl.Popup({closeOnClick:false,offset:12}).setLngLat(ll).setHTML(html).addTo(map)}
+function applyOrder(){
+  [...document.querySelectorAll('#layers .item')].reverse().forEach(el=>ids(el.dataset.layer).forEach(id=>map.getLayer(id)&&map.moveLayer(id)));
+  ['dc-labels','sel-line','sel-pt'].forEach(id=>map.getLayer(id)&&map.moveLayer(id))}
+function enableDrag(){
+  const box=document.getElementById('layers');let moving=null;
+  box.ondragstart=e=>{moving=e.target.closest('.item,.grp');if(!moving)return;moving.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','')};
+  box.ondragover=e=>{if(!moving)return;e.preventDefault();
+    // layers move within their category; categories move as a block
+    const over=e.target.closest(moving.classList.contains('item')?'.item':'.grp');
+    if(!over||over===moving||over.parentNode!==moving.parentNode)return;
+    const r=over.getBoundingClientRect();over.parentNode.insertBefore(moving,e.clientY<r.top+r.height/2?over:over.nextSibling)};
+  box.ondrop=e=>e.preventDefault();
+  box.ondragend=()=>{if(!moving)return;moving.classList.remove('drag');moving=null;applyOrder()};
+  box.onkeydown=e=>{if(!e.altKey||(e.key!='ArrowUp'&&e.key!='ArrowDown'))return;
+    const el=e.target.closest(e.target.classList.contains('group')?'.grp':'.item');if(!el)return;e.preventDefault();
+    const up=e.key=='ArrowUp',other=up?el.previousElementSibling:el.nextElementSibling;
+    if(!other||!other.classList.contains(el.classList[0]))return;
+    el.parentNode.insertBefore(el,up?other:other.nextSibling);e.target.focus();applyOrder()}}
+function build(){
+  const vs=Object.entries(map.getStyle().sources).find(([k,s])=>s.type==='vector');
+  if(vs){const first=null;
+    map.addLayer({id:'bld3d',type:'fill-extrusion',source:vs[0],'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#34435f','fill-extrusion-height':['coalesce',['get','render_height'],['+',20,['%',['id'],60]]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},first&&first.id)}
+  document.getElementById('layers').innerHTML=GROUPS.map(([k,name,c])=>`<div class="grp" draggable="true" id="g-${k}"><div class="group" tabindex="0" style="border-color:${c}">${name}</div></div>`).join('');
+  shade(data.catchments);
+  LAY.forEach(([n])=>data[n].forEach((f,i)=>f.properties={...f.properties,_i:i}));
+  LAY.forEach(([n,lb,col])=>{
+    map.addSource(n,{type:'geojson',data:{type:'FeatureCollection',features:data[n]}});
+    const poly=['any',['==',['geometry-type'],'Polygon'],['==',['geometry-type'],'MultiPolygon']],vis=ON.includes(n)?'visible':'none';
+    if(n=='data_centres'){
+      map.addLayer({id:n+'-glow',type:'circle',source:n,filter:['>',['to-number',['get','mw_sourced'],0],0],layout:{visibility:vis},paint:{'circle-radius':['+',9,['*',4.5,['sqrt',['to-number',['get','mw_sourced'],0]]]],'circle-color':col,'circle-blur':.9,'circle-opacity':.6,'circle-pitch-alignment':'map'}});
+      map.addLayer({id:n+'-pt',type:'circle',source:n,layout:{visibility:vis},paint:{'circle-radius':['case',['>',['to-number',['get','mw_sourced'],0],0],['max',4,['*',4.5,['sqrt',['to-number',['get','mw_sourced'],0]]]],5],'circle-color':['case',['>',['to-number',['get','mw_sourced'],0],0],'#ff3d6e','#cbd5e1'],'circle-opacity':.92,'circle-stroke-color':'#fff','circle-stroke-width':1.2,'circle-pitch-alignment':'map'}});
+    }else{
+      map.addLayer({id:n+'-fill',type:'fill',source:n,filter:poly,layout:{visibility:vis},paint:{'fill-color':n=='catchments'?['get','_shade']:n=='water_resource_zones'?['match',['get','company'],...Object.entries(ZONE).flat(),col]:paintBy(n,col),'fill-opacity':n=='catchments'?.13:n=='boundaries'?0:n=='water_resource_zones'?.14:n=='residential'?.3:.5}});
+      if(n=='rivers')map.addLayer({id:n+'-glow',type:'line',source:n,layout:{visibility:vis},paint:{'line-color':col,'line-width':8,'line-blur':6,'line-opacity':.5}});
+      map.addLayer({id:n+'-line',type:'line',source:n,filter:['!=',['geometry-type'],'Point'],layout:{visibility:vis},paint:{'line-color':n=='catchments'?['get','_shade']:paintBy(n,col),'line-width':n=='rivers'?1.6:n=='catchments'?1.8:1.1,'line-dasharray':n=='boundaries'?[4,3]:[1,0]}});
+      map.addLayer({id:n+'-pt',type:'circle',source:n,filter:['==',['geometry-type'],'Point'],layout:{visibility:vis},paint:{'circle-radius':4.5,'circle-color':paintBy(n,col),'circle-stroke-color':'#060b14','circle-stroke-width':2}});
+    }
+    const lb2=document.createElement('label');lb2.innerHTML=`<input type="checkbox" data-n="${n}" ${vis=='visible'?'checked':''}><span class="sw" style="background:${col}"></span>${lb}`;
+    lb2.firstChild.onchange=e=>setVis(n,e.target.checked);
+    const item=document.createElement('div');item.className='item';item.draggable=true;item.dataset.layer=n;item.append(lb2);
+    document.getElementById('g-'+LAY.find(l=>l[0]==n)[3]).querySelector('.group').after(item);
+    const kinds=n=='data_centres'?[['','Published MW','#ff3d6e'],['','No public MW','#cbd5e1']]:TYPES[n];
+    if(kinds){const d=document.createElement('div');d.className='subs';d.innerHTML=kinds.map(t=>`<div><span class="sw" style="background:${t[2]}"></span>${t[1]}</div>`).join('');item.append(d)}
+    if(n=='catchments'){const d=document.createElement('div');d.className='subs';d.textContent='Shades only separate neighbouring areas. They do not rank them.';item.append(d)}
+  });
+  map.addLayer({id:'dc-labels',type:'symbol',source:'data_centres',minzoom:11,filter:['>',['to-number',['get','mw_sourced'],0],0],layout:{'text-field':['concat',['get','name'],'\n',['to-string',['get','mw_sourced']],' MW'],'text-font':['Noto Sans Regular'],'text-size':11,'text-offset':[0,1.8],'text-anchor':'top','text-optional':true},paint:{'text-color':'#fff','text-halo-color':'rgba(15,27,45,.9)','text-halo-width':1.6}});
+  const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:10});
+  map.on('mousemove','data_centres-pt',e=>{pop.setLngLat(e.lngLat).setText(e.features[0].properties.name).addTo(map)});
+  map.on('mouseleave','data_centres-pt',()=>pop.remove());
+  map.addSource('sel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addLayer({id:'sel-line',type:'line',source:'sel',filter:['!=',['geometry-type'],'Point'],paint:{'line-color':'#fff','line-width':3.5}});
+  map.addLayer({id:'sel-pt',type:'circle',source:'sel',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':14,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#fff','circle-stroke-width':3,'circle-pitch-alignment':'map'}});
+  applyOrder();enableDrag();
+  map.on('click',e=>{
+    if(adding||placed===e.originalEvent||e.originalEvent.target!==map.getCanvas())return;
+    const hits=featuresAt(e.point);if(hits.length){pop.remove();select(hits,0,e.lngLat)}else closeInfo()});
+  let frame=0;map.on('mousemove',e=>{if(frame||adding)return;frame=requestAnimationFrame(()=>{frame=0;if(!adding)map.getCanvas().style.cursor=featuresAt(e.point).length?'pointer':''})});
+  dash();map.on('moveend',dash);
+  const f0=data.data_centres.find(f=>f.properties.name=='VIRTUS London 4');if(f0){const c=pt(f0);show(f0.properties,{lng:c[0],lat:c[1]})}
+}
+// shortcut: browser-only storage; connect Supabase (docs/schema.sql) before notes must be shared between viewers
+const LS='ais-notes',$=id=>document.getElementById(id);
+let notes=[];try{notes=JSON.parse(localStorage.getItem(LS)||'[]')}catch{}
+let adding=false,placed=null,draft=null,marks=[];
+function store(next){try{localStorage.setItem(LS,JSON.stringify(next))}catch(e){alert('The note could not be saved: '+e.message);return false}notes=next;drawNotes();return true}
+function noteBody(n){const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('div');b.textContent=n.author||'Anonymous';t.textContent=n.text;d.append(b,t);return d}
+function drawNotes(){
+  marks.forEach(m=>m.remove());
+  marks=notes.map(n=>{const el=document.createElement('button');el.className='notemark';el.setAttribute('aria-label','Note: '+n.text);
+    const m=new maplibregl.Marker({element:el}).setLngLat([n.lon,n.lat]).setPopup(new maplibregl.Popup({offset:14}).setDOMContent(noteBody(n))).addTo(map);return m});
+  $('notelist').replaceChildren(...notes.map(n=>{const li=document.createElement('li'),go=document.createElement('button'),del=document.createElement('button');
+    go.textContent='Show';go.onclick=()=>map.flyTo({center:[n.lon,n.lat],zoom:15});
+    del.textContent='Delete';del.onclick=()=>confirm('Delete this note?')&&store(notes.filter(x=>x.id!==n.id));
+    li.append(noteBody(n),go,del);return li}));
+  $('csv').disabled=$('gj').disabled=!notes.length}
+function setAdding(v){adding=v;const b=$('addnote');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.textContent=v?'Click the map to place it (cancel)':'+ Add a note';map.getCanvas().style.cursor=v?'crosshair':''}
+$('addnote').onclick=()=>{closeInfo();if(draft)draft.remove();setAdding(!adding)};
+map.on('click',e=>{if(!adding)return;placed=e.originalEvent;setAdding(false);const at=e.lngLat,f=document.createElement('form');f.className='noteform';
+  f.innerHTML='<input name="who" maxlength="60" placeholder="Your name (optional)" aria-label="Your name"><textarea name="msg" maxlength="300" rows="3" required placeholder="Write a note (300 characters)" aria-label="Note"></textarea><button class="btn">Save note</button>';
+  draft=new maplibregl.Popup({closeOnClick:false,maxWidth:'260px'}).setLngLat(at).setDOMContent(f).addTo(map);
+  f.onsubmit=ev=>{ev.preventDefault();const text=f.msg.value.trim();if(text&&store([{id:Date.now(),created_at:new Date().toISOString(),author:f.who.value.trim()||null,text,lat:at.lat,lon:at.lng},...notes]))draft.remove()}});
+function download(name,type,text){const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([text],{type})),download:name});a.click();URL.revokeObjectURL(a.href)}
+function cell(v){v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}  // stops spreadsheet formulas
+$('csv').onclick=()=>download('notes.csv','text/csv',['id,created_at,author,lat,lon,text',...notes.map(n=>[n.id,n.created_at,cell(n.author),n.lat,n.lon,cell(n.text)].join(','))].join('\n'));
+$('gj').onclick=()=>download('notes.geojson','application/geo+json',JSON.stringify({type:'FeatureCollection',features:notes.map(({lat,lon,...p})=>({type:'Feature',properties:p,geometry:{type:'Point',coordinates:[lon,lat]}}))}));
+drawNotes();
+Promise.all([loaded,new Promise(r=>map.once('load',r))]).then(build).catch(e=>{document.getElementById('side').innerHTML=`<div class="box warn">The map data did not load: ${esc(e.message)}</div>`});
+[['tleft','noleft','left','‹','›'],['tright','noright','right','›','‹']].forEach(([id,cls,side,hide,open])=>{
+  const b=document.getElementById(id);b.onclick=()=>{const off=document.body.classList.toggle(cls);b.textContent=off?open:hide;b.setAttribute('aria-expanded',!off);b.setAttribute('aria-label',(off?'Show ':'Hide ')+side+' sidebar')}});
+new ResizeObserver(()=>map.resize()).observe(document.getElementById('mapwrap'));
+document.getElementById('b3d').onchange=e=>map.getLayer('bld3d')&&map.setLayoutProperty('bld3d','visibility',e.target.checked?'visible':'none');
+document.getElementById('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b==e.target));
+  const sets={all:ON,power:['data_centres'],water:['catchments','reservoirs','rivers','water_works','water_supply'],gov:['boundaries','catchments','data_centres']};
+  LAY.forEach(l=>setVis(l[0],sets[t].includes(l[0])));
+  document.querySelectorAll('#layers input[data-n]').forEach(c=>c.checked=sets[t].includes(c.dataset.n))};
+document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();if(v.length<3||!data.data_centres)return;const f=data.data_centres.find(f=>(f.properties.name||'').toLowerCase().includes(v));if(f){const c=pt(f);map.flyTo({center:c,zoom:16,pitch:62});show(f.properties,{lng:c[0],lat:c[1]})}};
+</script></body></html>
