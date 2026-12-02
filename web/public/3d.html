@@ -78,8 +78,6 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
 <aside class="nav">
   <div class="brand">MAPPING AI'S THIRST</div><div class="sub">AI data centres and water, London to Slough</div>
   <h4>Search</h4><input id="q" type="search" placeholder="Search a data centre..." aria-label="Search a data centre">
-  <h4>Basemap</h4>
-  <fieldset id="base" style="border:0;margin:0;padding:0"><label><input type="radio" name="base" value="dark" checked>Dark map</label><label><input type="radio" name="base" value="sat">Satellite (Esri)</label></fieldset>
   <h4>Layers</h4><label><input type="checkbox" id="b3d" checked>3D buildings</label><p class="hint">Drag layers or categories to reorder. Top of the list draws on top. Keyboard: Alt + up or down arrow.</p><div id="layers"></div>
   <h4>Notes (saved in this browser only)</h4>
   <div><button class="btn" id="addnote" aria-pressed="false">+ Add a note</button>
@@ -97,7 +95,7 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
     <div class="card"><h5>How many sites have a sourced MW</h5><div id="donut"></div></div>
     <div class="card"><h5>Sourced MW by operator</h5><div id="ops"></div></div>
   </div>
-  <div class="note"><b>Read this first.</b> The map shows published power (MW) only. Water use is not calculated: water use, cooling type, utilisation and PUE are not public for these sites.</div>
+  <div class="note"><b>Read this first.</b> The map shows published power (MW). Estimated daily water use is shown where MW is public, using Equinix 2023 WUE (1.4 L/kWh). Actual consumption not public for any site.</div>
   <p class="foot">© OpenStreetMap contributors, data under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Open Database Licence</a>. © Environment Agency copyright and/or database right 2015. All rights reserved. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024. Water resource zones: Contains Environment Agency information © Environment Agency and/or database rights. Some information used in this dataset is © water companies. No licence is provided by the publisher. Licence: <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">OGL v3.0</a>. Basemap: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Draft for review.</p>
 </main>
 <aside class="side" id="side"><p class="empty">Click any feature on the map to see its details.</p></aside>
@@ -196,11 +194,9 @@ function enableDrag(){
     if(!other||!other.classList.contains(el.classList[0]))return;
     el.parentNode.insertBefore(el,up?other:other.nextSibling);e.target.focus();applyOrder()}}
 function build(){
-  map.addSource('sat',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'});
   const vs=Object.entries(map.getStyle().sources).find(([k,s])=>s.type==='vector');
   if(vs){const first=null;
     map.addLayer({id:'bld3d',type:'fill-extrusion',source:vs[0],'source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#34435f','fill-extrusion-height':['coalesce',['get','render_height'],['+',8,['%',['id'],45]]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}},first&&first.id)}
-  map.addLayer({id:'sat',type:'raster',source:'sat',layout:{visibility:'none'},paint:{'raster-brightness-max':.62,'raster-saturation':-.35,'raster-contrast':.1}},map.getLayer('bld3d')?'bld3d':undefined);
   document.getElementById('layers').innerHTML=GROUPS.map(([k,name,c])=>`<div class="grp" draggable="true" id="g-${k}"><div class="group" tabindex="0" style="border-color:${c}">${name}</div></div>`).join('');
   shade(data.catchments);
   LAY.forEach(([n])=>data[n].forEach((f,i)=>f.properties={...f.properties,_i:i}));
@@ -270,10 +266,6 @@ Promise.all([loaded,new Promise(r=>map.once('load',r))]).then(build).catch(e=>{d
 [['tleft','noleft','left','‹','›'],['tright','noright','right','›','‹']].forEach(([id,cls,side,hide,open])=>{
   const b=document.getElementById(id);b.onclick=()=>{const off=document.body.classList.toggle(cls);b.textContent=off?open:hide;b.setAttribute('aria-expanded',!off);b.setAttribute('aria-label',(off?'Show ':'Hide ')+side+' sidebar')}});
 new ResizeObserver(()=>map.resize()).observe(document.getElementById('mapwrap'));
-function setBase(){if(!map.getLayer('sat'))return;const on=document.querySelector('#base input:checked').value=='sat';
-  map.setLayoutProperty('sat','visibility',on?'visible':'none');
-  if(map.getLayer('bld3d'))map.setPaintProperty('bld3d','fill-extrusion-opacity',on?.55:.85)}
-document.getElementById('base').onchange=setBase;
 document.getElementById('b3d').onchange=e=>map.getLayer('bld3d')&&map.setLayoutProperty('bld3d','visibility',e.target.checked?'visible':'none');
 document.getElementById('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b==e.target));
   const sets={all:ON,power:['data_centres'],water:['catchments','reservoirs','rivers','water_works','water_supply'],gov:['boundaries','catchments','data_centres']};

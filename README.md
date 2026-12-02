@@ -3,6 +3,7 @@
 Interactive map of AI data centres, water and governance, London to Slough. React + Leaflet (Vite).
 
 **Live map:** https://rafimt.github.io/mapping-ais-thirst/
+**3D map:** https://rafimt.github.io/mapping-ais-thirst/3d.html
 
 ## Run it
 ```
@@ -20,7 +21,7 @@ npm test           # circle size unit tests
 4. `python build_web_data.py` cleans everything into `web/public/data`.
 
 ## Power and water
-The map shows only published power (MW), with a source for each figure. No water volumes are calculated, because water use, cooling type, utilisation and PUE are not public for these sites. Short note: `docs/ESTIMATES_NOTE.md`. Evidence and sources: `docs/water_estimation.md`.
+The map shows published power (MW), with a source for each figure. Estimated daily water use is shown for sites with published MW, using Equinix 2023 WUE (1.4 L/kWh); actual consumption not public for any site. Method and limits: `docs/water_estimation.md`.
 Add sourced power sizes to `data/dc_power.csv` (`name,mw,basis,confidence,source,url`; basis is `it` or `facility`) and re-run step 4.
 
 ## Shared notes
