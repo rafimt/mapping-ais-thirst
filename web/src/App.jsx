@@ -105,6 +105,7 @@ export default function App() {
   const [addMode, setAddMode] = useState(false);
   const [draft, setDraft] = useState(null);
   const [err, setErr] = useState("");
+  const [basemap, setBasemap] = useState("light");
   useEffect(() => { listNotes().then(setNotes).catch((e) => setErr("Could not load notes: " + e.message)); }, []);
   const saveNote = async (n) => {
     try { setNotes([await addNote({ ...n, lat: draft.lat, lon: draft.lng }), ...notes]); setDraft(null); setErr(""); }
@@ -146,6 +147,12 @@ export default function App() {
                   <li className="mut">Licence not stated by the publisher. Planning zones, not legal supply areas.</li>
                 </ul>))}
             </section>))}
+          <section>
+            <h2>Basemap</h2>
+            <div className="row2">
+              {["light","dark"].map(b=><button key={b} className={"bm-btn"+(basemap===b?" on":"")} onClick={()=>setBasemap(b)}>{b.charAt(0).toUpperCase()+b.slice(1)}</button>)}
+            </div>
+          </section>
           <Notes notes={notes} addMode={addMode} setAddMode={setAddMode} draft={draft} setDraft={setDraft} onSave={saveNote} />
           <Admin notes={notes} onDelete={removeNote} />
           {err && <p className="err">{err}</p>}
@@ -160,7 +167,7 @@ export default function App() {
       </aside>
       <main>
         <MapView visible={visible} onSelect={setSelected} selected={selected} notes={notes}
-          addMode={addMode} onPick={(ll) => { setDraft(ll); setAddMode(false); }} />
+          addMode={addMode} onPick={(ll) => { setDraft(ll); setAddMode(false); }} basemap={basemap} />
         {selected && <Detail site={selected} onClose={() => setSelected(null)} />}
       </main>
     </div>

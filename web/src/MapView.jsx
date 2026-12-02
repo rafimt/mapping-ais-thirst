@@ -59,11 +59,11 @@ function DataCentres({ layer, visible, z, onSelect, selected }) {
   );
 }
 
-export default function MapView({ visible, onSelect, selected, notes, addMode, onPick }) {
+export default function MapView({ visible, onSelect, selected, notes, addMode, onPick, basemap }) {
   const z = (i) => 400 + i * 5;
   return (
     <MapContainer center={[51.5, -0.32]} zoom={10} zoomControl={false} className={addMode ? "map adding" : "map"}>
-      <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ' className="basemap"
+      <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ' className={basemap === "dark" ? "basemap-dark" : "basemap"}
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
       <ScaleControl position="bottomright" />
       <ClickToAdd active={addMode} onPick={onPick} />
