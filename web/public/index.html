@@ -291,7 +291,7 @@ document.getElementById('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)ret
   document.querySelectorAll('#layers input[data-n]').forEach(c=>c.checked=sets[t].includes(c.dataset.n))};
 document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();if(v.length<3||!data.data_centres)return;const f=data.data_centres.find(f=>(f.properties.name||'').toLowerCase().includes(v));if(f){const c=pt(f);map.flyTo({center:c,zoom:16,pitch:62});show(f.properties,{lng:c[0],lat:c[1]})}};
 // auth — client-side only; suitable for demo/presentation use
-const USERS={admin:'admin 123@',user:'user123'};
+const USERS={admin:'admin123@',user:'user123'};
 let role=null;
 function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display=r==='admin'?'':'none';drawNotes()}
 $('lsubmit').onclick=()=>{const u=$('lu').value.trim(),p=$('lp').value;if(USERS[u]===p){setRole(u)}else{$('loginerr').textContent='Incorrect username or password'}};
