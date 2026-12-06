@@ -110,7 +110,7 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
   <p class="foot">© OpenStreetMap contributors, data under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Open Database Licence</a>. © Environment Agency copyright and/or database right 2015. All rights reserved. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024. Water resource zones: Contains Environment Agency information © Environment Agency and/or database rights. Some information used in this dataset is © water companies. No licence is provided by the publisher. Licence: <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">OGL v3.0</a>. Basemap: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Draft for review.</p>
 </main>
 <aside class="side" id="side"><p class="empty">Click any feature on the map to see its details.</p></aside>
-<div id="loginoverlay"><div id="loginbox"><h2>Sign in</h2><input id="lu" type="text" placeholder="Username" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><div id="loginerr"></div><button class="btn" id="lsubmit">Sign in</button></div></div>
+<div id="loginoverlay"><div id="loginbox"><h2>Sign in</h2><form id="lform" autocomplete="on"><input id="lu" name="username" type="text" placeholder="Username" autocomplete="username"><input id="lp" name="password" type="password" placeholder="Password" autocomplete="current-password"><div id="loginerr"></div><button class="btn" type="submit" id="lsubmit">Sign in</button></form></div></div>
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script>
 const LAY=[['catchments','River catchments','#2dd4bf','gov'],['water_resource_zones','Water resource zones (licence not stated)','#94a3b8','gov'],['boundaries','Local authority boundaries','#c4b5fd','gov'],['residential','Residential areas','#f59e0b','people'],['reservoirs','Reservoirs','#22d3ee','water'],['rivers','Rivers','#4cc9ff','water'],['water_works','Water and wastewater works','#34e28a','water'],['water_supply','Pumping stations, towers','#b79cff','water'],['data_centres','Data centres','#ff3d6e','power']];
@@ -294,8 +294,7 @@ document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();if
 const USERS={admin:'admin123@',user:'user123'};
 let role=null;
 function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display=r==='admin'?'':'none';drawNotes()}
-$('lsubmit').onclick=()=>{const u=$('lu').value.trim(),p=$('lp').value;if(USERS[u]===p){setRole(u)}else{$('loginerr').textContent='Incorrect username or password'}};
-$('lp').addEventListener('keydown',e=>{if(e.key==='Enter')$('lsubmit').click()});
+$('lform').onsubmit=e=>{e.preventDefault();const u=$('lu').value.trim(),p=$('lp').value;if(USERS[u]===p){setRole(u)}else{$('loginerr').textContent='Incorrect username or password'}};
 $('logout').onclick=()=>{role=null;$('loginoverlay').style.display='flex';$('logout').style.display='none';$('loginlabel').textContent='Not signed in';$('lu').value='';$('lp').value='';$('loginerr').textContent='';$('addnote').style.display='none';drawNotes()};
 </script>
 </body></html>
