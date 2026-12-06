@@ -255,7 +255,7 @@ function build(){
 // shortcut: browser-only storage; connect Supabase (docs/schema.sql) before notes must be shared between viewers
 const LS='ais-notes',$=id=>document.getElementById(id);
 let notes=[];try{notes=JSON.parse(localStorage.getItem(LS)||'[]')}catch{}
-let adding=false,placed=null,draft=null,marks=[];
+let role=null,adding=false,placed=null,draft=null,marks=[];
 function store(next){try{localStorage.setItem(LS,JSON.stringify(next))}catch(e){alert('The note could not be saved: '+e.message);return false}notes=next;drawNotes();return true}
 function noteBody(n){const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('div');b.textContent=n.author||'Anonymous';t.textContent=n.text;d.append(b,t);return d}
 function noteCard(n){const d=document.createElement('div'),btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;b.style.cssText='margin:6px 10px 0 0;background:none;border:0;padding:0;color:#7dd3fc;cursor:pointer;font-size:12px';return b};
@@ -298,7 +298,6 @@ document.getElementById('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)ret
 document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();if(v.length<3||!data.data_centres)return;const f=data.data_centres.find(f=>(f.properties.name||'').toLowerCase().includes(v));if(f){const c=pt(f);map.flyTo({center:c,zoom:16,pitch:62});show(f.properties,{lng:c[0],lat:c[1]})}};
 // auth — client-side only; suitable for demo/presentation use
 const USERS={admin:'admin123@',user:'user123'};
-let role=null;
 function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display='';$('exportrow').style.display=r==='admin'?'':'none';drawNotes()}
 function tryLogin(){const u=$('lu').value.trim(),p=$('lp').value;if(USERS[u]===p){setRole(u)}else{$('loginerr').textContent='Incorrect username or password'}}
 $('lsubmit').onclick=$('lsubmit').onmousedown=tryLogin;
