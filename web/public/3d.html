@@ -62,6 +62,8 @@ aside.nav{border-right:1px solid var(--line)}
 .noteform{display:flex;flex-direction:column;gap:6px;width:210px}.noteform input,.noteform textarea{background:#060b14;color:#eef3fb;border:1px solid #2c3e5a;border-radius:6px;padding:6px;font:inherit;font-size:13px}
 .item,.grp{cursor:grab}.item.drag,.grp.drag{opacity:.4}.item label::after{content:"\2630";margin-left:auto;color:#6b7d99;font-size:11px}
 .hint{font-size:11px;color:var(--mut)}
+#tdash{position:absolute;z-index:600;bottom:0;left:50%;transform:translateX(-50%);width:56px;height:22px;padding:0;background:#16243c;color:#fff;border:1px solid #38bdf8;border-bottom:0;border-radius:8px 8px 0 0;cursor:pointer;font-size:14px}
+body.fullmap #dash{display:none}body.fullmap #mapwrap{height:100vh}
 #loginoverlay{position:fixed;inset:0;background:rgba(6,11,20,.92);z-index:2000;display:flex;align-items:center;justify-content:center}
 #loginbox{background:var(--navy);border:1px solid var(--line);border-radius:14px;padding:28px 32px;width:300px;display:flex;flex-direction:column;gap:12px}
 #loginbox h2{margin:0;font-size:18px;color:#fff}
@@ -92,14 +94,16 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
   <h4>Layers</h4><label><input type="checkbox" id="b3d" checked>3D buildings</label><p class="hint">Drag layers or categories to reorder. Top of the list draws on top. Keyboard: Alt + up or down arrow.</p><div id="layers"></div>
   <h4>Notes (saved in this browser only)</h4>
   <div><button class="btn" id="addnote" aria-pressed="false" style="display:none">+ Add a note</button>
-  <div class="row2"><button class="btn" id="csv">Export CSV</button><button class="btn" id="gj">Export GeoJSON</button></div>
-  <ul id="notelist"></ul></div>
+  <div class="row2" id="exportrow" style="display:none"><button class="btn" id="csv">Export CSV</button><button class="btn" id="gj">Export GeoJSON</button></div>
+  <label><input type="checkbox" id="notesvis" checked>Show notes on map</label><p class="hint">Click a note point on the map to read it.</p></div>
 </aside>
 <main>
   <div id="mapwrap"><div id="map"></div>
+    <button id="tdash" aria-label="Hide dashboard, full-screen map">▼</button>
     <div class="tabs" id="tabs"><button class="on" data-t="all">Overview</button><button data-t="power">Power</button><button data-t="water">Water</button><button data-t="gov">Governance</button></div>
     <div class="legend" style="top:auto;bottom:12px;right:12px"><b>Data centre power</b><div><span class="sw" style="background:var(--red);border-radius:50%"></span>Sourced MW, size by MW</div><div><span class="sw" style="background:#9aa5b5;border-radius:50%"></span>No public MW found</div><div id="wrzleg" hidden></div></div>
   </div>
+  <div id="dash">
   <div class="kpis" id="kpis"></div>
   <div class="charts">
     <div class="card"><h5>Largest sourced power (MW)</h5><div id="top"></div></div>
@@ -108,6 +112,7 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
   </div>
   <div class="note"><b>Read this first.</b> The map shows published power (MW) with a cited source per figure. Estimated daily water use = MW × 1,000 × WUE × 24 h. Switch the WUE factor in the left panel. Actual consumption not public for any site. Source: IEA <i>Energy and AI</i> (2025), fn. 5.</div>
   <p class="foot">© OpenStreetMap contributors, data under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Open Database Licence</a>. © Environment Agency copyright and/or database right 2015. All rights reserved. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024. Water resource zones: Contains Environment Agency information © Environment Agency and/or database rights. Some information used in this dataset is © water companies. No licence is provided by the publisher. Licence: <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">OGL v3.0</a>. Basemap: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Draft for review.</p>
+  </div>
 </main>
 <aside class="side" id="side"><p class="empty">Click any feature on the map to see its details.</p></aside>
 <div id="loginoverlay"><div id="loginbox"><h2>Sign in</h2><input id="lu" type="text" placeholder="Username" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><div id="loginerr"></div><button class="btn" id="lsubmit">Sign in</button></div></div>
@@ -253,15 +258,16 @@ let notes=[];try{notes=JSON.parse(localStorage.getItem(LS)||'[]')}catch{}
 let adding=false,placed=null,draft=null,marks=[];
 function store(next){try{localStorage.setItem(LS,JSON.stringify(next))}catch(e){alert('The note could not be saved: '+e.message);return false}notes=next;drawNotes();return true}
 function noteBody(n){const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('div');b.textContent=n.author||'Anonymous';t.textContent=n.text;d.append(b,t);return d}
+function noteCard(n){const d=document.createElement('div'),btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;b.style.cssText='margin:6px 10px 0 0;background:none;border:0;padding:0;color:#7dd3fc;cursor:pointer;font-size:12px';return b};
+  const view=()=>d.replaceChildren(noteBody(n),...(role==='admin'?[btn('Edit',edit),btn('Delete',()=>confirm('Delete this note?')&&store(notes.filter(x=>x.id!==n.id)))]:[]));
+  const edit=()=>{const ta=document.createElement('textarea');ta.value=n.text;ta.rows=3;ta.maxLength=300;ta.style.cssText='width:100%;background:#060b14;color:#eef3fb;border:1px solid #2c3e5a;border-radius:4px;padding:4px;font:inherit;font-size:12px';d.replaceChildren(ta,btn('Save',()=>{const t=ta.value.trim();if(t)store(notes.map(x=>x.id===n.id?{...x,text:t}:x))}),btn('Cancel',view))};
+  view();return d}
 function drawNotes(){
   marks.forEach(m=>m.remove());
-  marks=notes.map(n=>{const el=document.createElement('button');el.className='notemark';el.setAttribute('aria-label','Note: '+n.text);
-    const m=new maplibregl.Marker({element:el}).setLngLat([n.lon,n.lat]).setPopup(new maplibregl.Popup({offset:14}).setDOMContent(noteBody(n))).addTo(map);return m});
-  $('notelist').replaceChildren(...notes.map(n=>{const li=document.createElement('li'),go=document.createElement('button'),del=document.createElement('button');
-    go.textContent='Show';go.onclick=()=>map.flyTo({center:[n.lon,n.lat],zoom:15});
-    del.textContent='Delete';del.onclick=()=>confirm('Delete this note?')&&store(notes.filter(x=>x.id!==n.id));
-    li.append(noteBody(n),go,...(role==='admin'?[del]:[]));return li}));
+  marks=notes.map(n=>{const el=document.createElement('button');el.className='notemark';el.setAttribute('aria-label','Note: '+n.text);el.style.display=$('notesvis').checked?'':'none';
+    return new maplibregl.Marker({element:el}).setLngLat([n.lon,n.lat]).setPopup(new maplibregl.Popup({offset:14}).setDOMContent(noteCard(n))).addTo(map)});
   $('csv').disabled=$('gj').disabled=!notes.length}
+$('notesvis').onchange=e=>marks.forEach(m=>m.getElement().style.display=e.target.checked?'':'none');
 function setAdding(v){adding=v;const b=$('addnote');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.textContent=v?'Click the map to place it (cancel)':'+ Add a note';map.getCanvas().style.cursor=v?'crosshair':''}
 $('addnote').onclick=()=>{closeInfo();if(draft)draft.remove();setAdding(!adding)};
 map.on('click',e=>{if(!adding)return;placed=e.originalEvent;setAdding(false);const at=e.lngLat,f=document.createElement('form');f.className='noteform';
@@ -293,10 +299,12 @@ document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();if
 // auth — client-side only; suitable for demo/presentation use
 const USERS={admin:'admin123@',user:'user123'};
 let role=null;
-function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display=r==='admin'?'':'none';drawNotes()}
+function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display='';$('exportrow').style.display=r==='admin'?'':'none';drawNotes()}
 function tryLogin(){const u=$('lu').value.trim(),p=$('lp').value;if(USERS[u]===p){setRole(u)}else{$('loginerr').textContent='Incorrect username or password'}}
 $('lsubmit').onclick=$('lsubmit').onmousedown=tryLogin;
 $('lp').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin()});
 $('logout').onclick=()=>{role=null;$('loginoverlay').style.display='flex';$('logout').style.display='none';$('loginlabel').textContent='Not signed in';$('lu').value='';$('lp').value='';$('loginerr').textContent='';$('addnote').style.display='none';drawNotes()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(adding)setAdding(false);closeInfo()}});
+$('tdash').onclick=()=>{const f=document.body.classList.toggle('fullmap');$('tdash').textContent=f?'▲':'▼';$('tdash').setAttribute('aria-label',f?'Show dashboard':'Hide dashboard, full-screen map')};
 </script>
 </body></html>
