@@ -293,7 +293,7 @@ document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();if
 // auth — client-side only; suitable for demo/presentation use
 const USERS={admin:'admin123@',user:'user123'};
 let role=null;
-function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display=r==='admin'?'':'none';drawNotes()}
+function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display='';drawNotes()}
 function tryLogin(){const u=$('lu').value.trim(),p=$('lp').value;if(USERS[u]===p){setRole(u)}else{$('loginerr').textContent='Incorrect username or password'}}
 $('lsubmit').onclick=$('lsubmit').onmousedown=tryLogin;
 $('lp').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin()});
