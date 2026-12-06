@@ -92,7 +92,7 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
   <h4>Layers</h4><label><input type="checkbox" id="b3d" checked>3D buildings</label><p class="hint">Drag layers or categories to reorder. Top of the list draws on top. Keyboard: Alt + up or down arrow.</p><div id="layers"></div>
   <h4>Notes (saved in this browser only)</h4>
   <div><button class="btn" id="addnote" aria-pressed="false" style="display:none">+ Add a note</button>
-  <div class="row2"><button class="btn" id="csv">Export CSV</button><button class="btn" id="gj">Export GeoJSON</button></div>
+  <div class="row2" id="exportrow" style="display:none"><button class="btn" id="csv">Export CSV</button><button class="btn" id="gj">Export GeoJSON</button></div>
   <ul id="notelist"></ul></div>
 </aside>
 <main>
@@ -293,7 +293,7 @@ document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();if
 // auth — client-side only; suitable for demo/presentation use
 const USERS={admin:'admin123@',user:'user123'};
 let role=null;
-function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display='';drawNotes()}
+function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display=r==='admin'?'':'none';$('exportrow').style.display=r==='admin'?'':'none';drawNotes()}
 function tryLogin(){const u=$('lu').value.trim(),p=$('lp').value;if(USERS[u]===p){setRole(u)}else{$('loginerr').textContent='Incorrect username or password'}}
 $('lsubmit').onclick=$('lsubmit').onmousedown=tryLogin;
 $('lp').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin()});
