@@ -92,7 +92,7 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
   <div id="wuebts" style="display:flex;gap:6px;margin-bottom:4px"><button class="btn on" data-wue="1.4">1.4 L/kWh</button><button class="btn" data-wue="0.36">0.36 L/kWh</button></div>
   <p class="hint" id="wuehint">Operator range — IEA Energy &amp; AI (2025), fn. 5</p>
   <h4>Layers</h4><label><input type="checkbox" id="b3d" checked>3D buildings</label><p class="hint">Drag layers or categories to reorder. Top of the list draws on top. Keyboard: Alt + up or down arrow.</p><div id="layers"></div>
-  <h4>Notes (saved in this browser only)</h4>
+  <h4>Notes (shared with everyone)</h4>
   <div><button class="btn" id="addnote" aria-pressed="false" style="display:none">+ Add a note</button>
   <div class="row2" id="exportrow" style="display:none"><button class="btn" id="csv">Export CSV</button><button class="btn" id="gj">Export GeoJSON</button></div>
   <label><input type="checkbox" id="notesvis" checked>Show notes on map</label><p class="hint">Click a note point on the map to read it.</p></div>
@@ -115,7 +115,7 @@ body.noleft #tleft{left:0}body.noright #tright{right:0}
   </div>
 </main>
 <aside class="side" id="side"><p class="empty">Click any feature on the map to see its details.</p></aside>
-<div id="loginoverlay"><div id="loginbox"><h2>Sign in</h2><input id="lu" type="text" placeholder="Username" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><div id="loginerr"></div><button class="btn" id="lsubmit">Sign in</button></div></div>
+<div id="loginoverlay"><div id="loginbox"><h2>Sign in</h2><input id="lu" type="text" placeholder="Username or admin email" aria-label="Username or admin email" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><div id="loginerr"></div><button class="btn" id="lsubmit">Sign in</button></div></div>
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script>
 const LAY=[['catchments','River catchments','#2dd4bf','gov'],['water_resource_zones','Water resource zones (licence not stated)','#94a3b8','gov'],['boundaries','Local authority boundaries','#c4b5fd','gov'],['residential','Residential areas','#f59e0b','people'],['reservoirs','Reservoirs','#22d3ee','water'],['rivers','Rivers','#4cc9ff','water'],['water_works','Water and wastewater works','#34e28a','water'],['water_supply','Pumping stations, towers','#b79cff','water'],['data_centres','Data centres','#ff3d6e','power']];
@@ -252,15 +252,23 @@ function build(){
   dash();map.on('moveend',dash);
   const f0=data.data_centres.find(f=>f.properties.name=='VIRTUS London 4');if(f0){const c=pt(f0);show(f0.properties,{lng:c[0],lat:c[1]})}
 }
-// shortcut: browser-only storage; connect Supabase (docs/schema.sql) before notes must be shared between viewers
-const LS='ais-notes',$=id=>document.getElementById(id);
-let notes=[];try{notes=JSON.parse(localStorage.getItem(LS)||'[]')}catch{}
+// anon key is public by design; row level security (docs/schema.sql) decides who may edit or delete
+const SB='https://hylfbupnjgowwxdubtje.supabase.co',KEY='sb_publishable_UJVVb1Ziv6PDeW6y8-Fxqg_qHXT7XQ3',$=id=>document.getElementById(id);
+let notes=[],token=null;
+async function api(method,query,body){
+  const r=await fetch(SB+'/rest/v1/notes'+query,{method,headers:{apikey:KEY,...(token&&{Authorization:'Bearer '+token}),'Content-Type':'application/json',Prefer:'return=representation'},body:body&&JSON.stringify(body)});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const rows=await r.json();
+  if(method!=='GET'&&!rows.length)throw Error('not allowed for this account');  // RLS skips rows without an error
+  return rows}
+async function loadNotes(){try{notes=await api('GET','?select=*&order=created_at.desc')}catch(e){console.error('Notes did not load:',e.message)}drawNotes()}
+async function store(method,query,body){try{await api(method,query,body)}catch(e){alert('The note could not be saved: '+e.message+(token?'. Try signing in again.':''));return false}await loadNotes();return true}
 let role=null,adding=false,placed=null,draft=null,marks=[];
 function store(next){try{localStorage.setItem(LS,JSON.stringify(next))}catch(e){alert('The note could not be saved: '+e.message);return false}notes=next;drawNotes();return true}
 function noteBody(n){const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('div');b.textContent=n.author||'Anonymous';t.textContent=n.text;d.append(b,t);return d}
 function noteCard(n){const d=document.createElement('div'),btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;b.style.cssText='margin:6px 10px 0 0;background:none;border:0;padding:0;color:#7dd3fc;cursor:pointer;font-size:12px';return b};
-  const view=()=>d.replaceChildren(noteBody(n),...(role==='admin'?[btn('Edit',edit),btn('Delete',()=>confirm('Delete this note?')&&store(notes.filter(x=>x.id!==n.id)))]:[]));
-  const edit=()=>{const ta=document.createElement('textarea');ta.value=n.text;ta.rows=3;ta.maxLength=300;ta.style.cssText='width:100%;background:#060b14;color:#eef3fb;border:1px solid #2c3e5a;border-radius:4px;padding:4px;font:inherit;font-size:12px';d.replaceChildren(ta,btn('Save',()=>{const t=ta.value.trim();if(t)store(notes.map(x=>x.id===n.id?{...x,text:t}:x))}),btn('Cancel',view))};
+  const view=()=>d.replaceChildren(noteBody(n),...(role==='admin'?[btn('Edit',edit),btn('Delete',()=>confirm('Delete this note?')&&store('DELETE','?id=eq.'+n.id))]:[]));
+  const edit=()=>{const ta=document.createElement('textarea');ta.value=n.text;ta.rows=3;ta.maxLength=300;ta.style.cssText='width:100%;background:#060b14;color:#eef3fb;border:1px solid #2c3e5a;border-radius:4px;padding:4px;font:inherit;font-size:12px';d.replaceChildren(ta,btn('Save',()=>{const t=ta.value.trim();if(t)store('PATCH','?id=eq.'+n.id,{text:t})}),btn('Cancel',view))};
   view();return d}
 function drawNotes(){
   marks.forEach(m=>m.remove());
@@ -273,12 +281,12 @@ $('addnote').onclick=()=>{closeInfo();if(draft)draft.remove();setAdding(!adding)
 map.on('click',e=>{if(!adding)return;placed=e.originalEvent;setAdding(false);const at=e.lngLat,f=document.createElement('form');f.className='noteform';
   f.innerHTML='<input name="who" maxlength="60" placeholder="Your name (optional)" aria-label="Your name"><textarea name="msg" maxlength="300" rows="3" required placeholder="Write a note (300 characters)" aria-label="Note"></textarea><button class="btn">Save note</button>';
   draft=new maplibregl.Popup({closeOnClick:false,maxWidth:'260px'}).setLngLat(at).setDOMContent(f).addTo(map);
-  f.onsubmit=ev=>{ev.preventDefault();const text=f.msg.value.trim();if(text&&store([{id:Date.now(),created_at:new Date().toISOString(),author:f.who.value.trim()||null,text,lat:at.lat,lon:at.lng},...notes]))draft.remove()}});
+  const d=draft;f.onsubmit=async ev=>{ev.preventDefault();const text=f.msg.value.trim(),b=f.querySelector('button');if(!text)return;b.disabled=true;if(await store('POST','',{author:f.who.value.trim()||null,text,lat:at.lat,lon:at.lng}))d.remove();b.disabled=false}});
 function download(name,type,text){const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([text],{type})),download:name});a.click();URL.revokeObjectURL(a.href)}
 function cell(v){v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}  // stops spreadsheet formulas
 $('csv').onclick=()=>download('notes.csv','text/csv',['id,created_at,author,lat,lon,text',...notes.map(n=>[n.id,n.created_at,cell(n.author),n.lat,n.lon,cell(n.text)].join(','))].join('\n'));
 $('gj').onclick=()=>download('notes.geojson','application/geo+json',JSON.stringify({type:'FeatureCollection',features:notes.map(({lat,lon,...p})=>({type:'Feature',properties:p,geometry:{type:'Point',coordinates:[lon,lat]}}))}));
-drawNotes();
+loadNotes();
 const BM_STYLES={dark:'https://tiles.openfreemap.org/styles/dark',light:'https://tiles.openfreemap.org/styles/liberty'};
 function setBase(bm){document.querySelectorAll('#bmbts .btn').forEach(b=>b.classList.toggle('on',b.dataset.bm===bm));map.setStyle(BM_STYLES[bm]);map.once('styledata',build)}
 document.getElementById('bmbts').onclick=e=>{const b=e.target.closest('[data-bm]');if(b)setBase(b.dataset.bm)};
@@ -296,13 +304,16 @@ document.getElementById('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)ret
   LAY.forEach(l=>setVis(l[0],sets[t].includes(l[0])));
   document.querySelectorAll('#layers input[data-n]').forEach(c=>c.checked=sets[t].includes(c.dataset.n))};
 document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();if(v.length<3||!data.data_centres)return;const f=data.data_centres.find(f=>(f.properties.name||'').toLowerCase().includes(v));if(f){const c=pt(f);map.flyTo({center:c,zoom:16,pitch:62});show(f.properties,{lng:c[0],lat:c[1]})}};
-// auth — client-side only; suitable for demo/presentation use
-const USERS={admin:'admin123@',user:'user123'};
-function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display='';$('exportrow').style.display=r==='admin'?'':'none';drawNotes()}
-function tryLogin(){const u=$('lu').value.trim(),p=$('lp').value;if(USERS[u]===p){setRole(u)}else{$('loginerr').textContent='Incorrect username or password'}}
-$('lsubmit').onclick=$('lsubmit').onmousedown=tryLogin;
+// viewer login is a client-side gate only; admin signs in through Supabase Auth
+const USERS={user:'user123'};
+function setRole(r){role=r;$('loginoverlay').style.display='none';$('loginlabel').textContent=r==='admin'?'Admin':'Viewer';$('logout').style.display='';$('addnote').style.display='';$('exportrow').style.display=r==='admin'?'':'none';loadNotes()}
+async function tryLogin(){const u=$('lu').value.trim(),p=$('lp').value,fail=()=>$('loginerr').textContent='Incorrect username or password';
+  if(!u.includes('@'))return USERS[u]===p?setRole('user'):fail();
+  try{const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:u,password:p})});
+    if(!r.ok)return fail();token=(await r.json()).access_token;setRole('admin')}catch{$('loginerr').textContent='Could not reach the sign-in service'}}
+$('lsubmit').onclick=tryLogin;
 $('lp').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin()});
-$('logout').onclick=()=>{role=null;$('loginoverlay').style.display='flex';$('logout').style.display='none';$('loginlabel').textContent='Not signed in';$('lu').value='';$('lp').value='';$('loginerr').textContent='';$('addnote').style.display='none';drawNotes()};
+$('logout').onclick=()=>{role=null;token=null;$('exportrow').style.display='none';$('loginoverlay').style.display='flex';$('logout').style.display='none';$('loginlabel').textContent='Not signed in';$('lu').value='';$('lp').value='';$('loginerr').textContent='';$('addnote').style.display='none';drawNotes()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(adding)setAdding(false);closeInfo()}});
 $('tdash').onclick=()=>{const f=document.body.classList.toggle('fullmap');$('tdash').textContent=f?'▲':'▼';$('tdash').setAttribute('aria-label',f?'Show dashboard':'Hide dashboard, full-screen map')};
 </script>
