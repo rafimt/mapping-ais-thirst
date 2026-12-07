@@ -264,7 +264,6 @@ async function api(method,query,body){
 async function loadNotes(){try{notes=await api('GET','?select=*&order=created_at.desc')}catch(e){console.error('Notes did not load:',e.message)}drawNotes()}
 async function store(method,query,body){try{await api(method,query,body)}catch(e){alert('The note could not be saved: '+e.message+(token?'. Try signing in again.':''));return false}await loadNotes();return true}
 let role=null,adding=false,placed=null,draft=null,marks=[];
-function store(next){try{localStorage.setItem(LS,JSON.stringify(next))}catch(e){alert('The note could not be saved: '+e.message);return false}notes=next;drawNotes();return true}
 function noteBody(n){const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('div');b.textContent=n.author||'Anonymous';t.textContent=n.text;d.append(b,t);return d}
 function noteCard(n){const d=document.createElement('div'),btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;b.style.cssText='margin:6px 10px 0 0;background:none;border:0;padding:0;color:#7dd3fc;cursor:pointer;font-size:12px';return b};
   const view=()=>d.replaceChildren(noteBody(n),...(role==='admin'?[btn('Edit',edit),btn('Delete',()=>confirm('Delete this note?')&&store('DELETE','?id=eq.'+n.id))]:[]));
